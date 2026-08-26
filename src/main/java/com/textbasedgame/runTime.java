@@ -2,7 +2,7 @@ package com.textbasedgame;
 import java.io.File;
 import java.util.Random;
 
-import com.textbasedgame.GUI.TitleScreen;
+import com.textbasedgame.GUI.TitleScreen.TitleScreen;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
 import com.textbasedgame.items.consumableItems.throwingKnife;

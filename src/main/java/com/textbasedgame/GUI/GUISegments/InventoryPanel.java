@@ -42,11 +42,12 @@ public class InventoryPanel extends JPanel{
 	}
     public void updatePlayerSide(){
         invPanel.removeAll();
+		topOfInvPanel.removeAll();
 
-        invPanel.add(new JLabel("Name: " + player.getName() + "                     "));
-        invPanel.add(new JLabel("Level: " + player.getPlayerLevel() + "                     "));
-        invPanel.add(new JLabel("Shmeckles: " + Integer.toString(player.gold) + "                     "));
-        invPanel.add(new JLabel("XP: " + player.getXP() + "/" + player.getXpToLevelUp()));
+        topOfInvPanel.add(new JLabel("Name: " + player.getName() + "                     "));
+        topOfInvPanel.add(new JLabel("Level: " + player.getPlayerLevel() + "                     "));
+        topOfInvPanel.add(new JLabel("Shmeckles: " + Integer.toString(player.gold) + "                     "));
+        topOfInvPanel.add(new JLabel("XP: " + player.getXP() + "/" + player.getXpToLevelUp()));
 
 
         JProgressBar playerHealthBar = new JProgressBar(0, player.getMaxHealth());

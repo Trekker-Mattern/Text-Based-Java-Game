@@ -18,7 +18,8 @@ import javax.swing.JSeparator;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
-
+import com.textbasedgame.GUI.TitleScreen.TitleScreen;
+import com.textbasedgame.GUI.GUISegments.TitleScreenButtonBar;
 import com.textbasedgame.GUI.Styles.*;
 
 public class HowToPlayScreen {
@@ -67,39 +68,8 @@ public class HowToPlayScreen {
                 howToPlayArea.setAlignmentX(Component.LEFT_ALIGNMENT);
                 contentPanel.add(howToPlayArea);
 
-                JPanel buttonContainer = new JPanel(new GridLayout(1, 2, 20, 20));
-                buttonContainer.setBorder(new EmptyBorder(20, 0, 0, 0));
-                buttonContainer.setOpaque(false);
+				TitleScreenButtonBar buttonContainer = new TitleScreenButtonBar();	
 
-                JButton backButton = new JButton("Back");
-                JButton startButton = new JButton("Start");
-
-                buttonStyler.setDefaultButtonSize(backButton);
-                buttonStyler.setDefaultButtonSize(startButton);
-                buttonStyler.styleTitleScreenButton(backButton, true);
-                buttonStyler.styleTitleScreenButton(startButton, true);
-
-                backButton.addActionListener(new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        TitleScreen.openTitleScreen();
-                    }
-                });
-
-                startButton.addActionListener(new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent e) {
-                        gui.frame.getContentPane().removeAll();
-                        gui.runGui();
-                        synchronized (TitleScreen.class) {
-                            TitleScreen.gameOpened = true;
-                            TitleScreen.class.notifyAll();
-                        }
-                    }
-                });
-
-                buttonContainer.add(backButton);
-                buttonContainer.add(startButton);
                 mainPanel.add(contentPanel, BorderLayout.CENTER);
                 mainPanel.add(buttonContainer, BorderLayout.SOUTH);
 
@@ -110,4 +80,4 @@ public class HowToPlayScreen {
             }
         });
     }
-}
+} 

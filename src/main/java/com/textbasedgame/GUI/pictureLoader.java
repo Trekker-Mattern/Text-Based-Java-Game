@@ -11,7 +11,11 @@ public class pictureLoader {
     public enum imageIDs{
         TITLESCREEN, SHOP, LIBRARY, CAVE, BLANK, SWORDROOM, PORTALROOM, SCALES, CAULDRON, CHESTROOM
     };
-
+	/*
+	 * @Params imageID
+	 * @Returns ImageIcon
+	 * Used to get an Image to display on the gui using an identifier
+	 * */
     public ImageIcon getImage(imageIDs imageID){
         URL imageUrl;
         switch(imageID){
