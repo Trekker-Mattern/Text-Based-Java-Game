@@ -772,6 +772,7 @@ public abstract class player {
         gui.printOnGameSide("Here are your final stats");
         printPlayerItems();
         printStats();
+
         saveFiles.save();
     }
     public static void death(){
@@ -781,8 +782,8 @@ public abstract class player {
         gui.printOnGameSide("Here are your final stats");
         printPlayerItems();
         printStats();
+        
         saveFiles.save();
-        roomFactory.regenerateRoomQueue();
     }
 
     public static void onRespawn(){
@@ -790,11 +791,24 @@ public abstract class player {
             world.AREANUM =0;
             world.stageNum = -1;
             world.updateArea();
+            roomFactory.regenerateRoomQueue();
             buffs.clear();
+            gold = (int)(gold * 0.25);
             setHealth(getMaxHealth());
+
+
+            agility = (int)(agility / 1.3);
+            intelligence = (int)(intelligence / 1.3);
+            strength = (int)(strength / 1.3);
+            xpToLevelUp = xpToLevelUp / 3;
+            xp = 0;
             
             gui.printOnGameSide("You awaken with a sudden rush back at the village, all your progress gone");
             gui.printOnGameSide("At least you kept your equipment...");
+            gui.printOnGameSide("It took the doctor " + gold + " gold to shove your spirit back into your body");
+            gui.printOnGameSide("Wow... you've got a pricy soul");
+            gui.printOnGameSide("Your body is back, but it doesnt seem quite to be the same as before, you feel weaker...");
+
             gui.printOnGameSide("---- Enter Any Input to Continue ----");
             gui.updatePlayerSide();
             gui.getInput();
