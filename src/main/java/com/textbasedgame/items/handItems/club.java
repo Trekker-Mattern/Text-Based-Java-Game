@@ -17,7 +17,7 @@ public class club extends holdables {
         setDMGType(damageTypes.STRENGTH);
         
     }
-    public club(int qual){
+    public club(Quality qual){
         setQuality(qual);
         damage = (int)createDamage();
         setPrice(30);

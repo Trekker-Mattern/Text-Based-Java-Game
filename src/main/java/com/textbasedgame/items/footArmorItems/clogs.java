@@ -17,7 +17,7 @@ public class clogs extends boots {
         setDescription("Some truly uncomfortable wooden shoes. It seems to be better than nothing but only slightly. You can see how these would aid you in any special way.");
         
     }
-    public clogs(int qual){
+    public clogs(Quality qual){
         setQuality(qual);
         armorAdd = (int)(this.quality * 1.25);
         setPrice(5);

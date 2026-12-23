@@ -18,7 +18,7 @@ public class wand extends holdables {
         setName("Wand");
         setDMGType(damageTypes.INTELLIGENCE);
     }
-    public wand(int qual){
+    public wand(Quality qual){
         setQuality(qual);
         damage = (int)(createDamage()*0.9);
         setPrice(10);

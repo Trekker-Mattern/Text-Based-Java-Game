@@ -54,7 +54,7 @@ public abstract class holdables extends equipables{
 
     public double createDamage(){
         int stageAquiredAt = world.stageNum;
-        double damage = getQualityMultiplier() * (1 + (stageAquiredAt) * .25);
+        double damage = this.getQualityEnum().getMultiplier() * (1 + (stageAquiredAt) * .25);
         return damage;
     }
 }

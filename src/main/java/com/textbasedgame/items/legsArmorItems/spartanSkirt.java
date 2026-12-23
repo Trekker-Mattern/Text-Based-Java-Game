@@ -23,11 +23,12 @@ public class spartanSkirt extends legsArmor {
         buffs.add(new pair<>(buffTypes.STRENGTH, 1));
         setDescription("A skirt dating back to ancient greek times. The bronze seal on the right side seems to hold a little extra power. When looking at the seal you cant help but feel that the rest of the Spartan Armor would make you feel extra strong in your journey.");
     }
-    public spartanSkirt(int qual){
+    public spartanSkirt(Quality qual){
         setQuality(qual);
         armorAdd = (int)(quality * 1.4);
         setPrice(30);
         setName("Periskelis");
+        equipmentSetName = "Spartan Set";
         buffs.add(new pair<>(buffTypes.STRENGTH, 1));
         setDescription("A skirt dating back to ancient greek times. The bronze seal on the right side seems to hold a little extra power. When looking at the seal you cant help but feel that the rest of the Spartan Armor would make you feel extra strong in your journey.");
     } 

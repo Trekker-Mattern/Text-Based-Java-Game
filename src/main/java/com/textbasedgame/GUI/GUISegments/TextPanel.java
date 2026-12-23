@@ -130,9 +130,9 @@ public class TextPanel extends JPanel{
 	//Set Text For Text Panel To Be Monster Fighting UI
     public void setMonsterRoomUI(String monsterName, int monsterCurrHealth, int monsterMaxHealth){
         JProgressBar monsterHealthBar = new JProgressBar(0, monsterMaxHealth);
-        monsterHealthBar.setValue(monsterCurrHealth);
+        monsterHealthBar.setValue(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth));
         monsterHealthBar.setStringPainted(true);
-        monsterHealthBar.setString(monsterCurrHealth + " / " + monsterMaxHealth);
+        monsterHealthBar.setString(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth) + " / " + monsterMaxHealth);
         monsterHealthBar.setStringPainted(true);
         
 
@@ -144,6 +144,10 @@ public class TextPanel extends JPanel{
         monsterHealthBar.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         //set color of the health bar based on health percentage
+        // avoid devision by zero error
+        if(monsterMaxHealth <= 0){
+            monsterMaxHealth = 1;
+        }
         monsterHealthBar.setForeground(new Color((int)(255 - 255*((monsterCurrHealth * 1.0) / monsterMaxHealth)),(int)(255*(monsterCurrHealth * 1.0 / monsterMaxHealth)),0));
         monsterHealthBar.setBackground(null);
         monsterHealthBar.setBorder(new BevelBorder(0, Color.black, Color.black));

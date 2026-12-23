@@ -25,7 +25,7 @@ public class spartanSpear extends holdables{
         buffs.add(new pair<>(player.buffTypes.STRENGTH, 3));
         buffs.add(new pair<>(buffTypes.AGILITY, 1));
     }
-    public spartanSpear(int qual){
+    public spartanSpear(Quality qual){
         setQuality(qual);
         damage =(int)(createDamage()*1.6);
         setPrice(50);

@@ -23,7 +23,7 @@ public class wizardShoes extends boots{
         buffs.add(new pair<>(buffTypes.INTELLIGENCE, 1));
         setDescription("These shoes are extremely comfortable but certainly provide little in terms of protection considering they are made from cloth. Some magic seems to course through the silky insides though and you feel empowered to find the rest of the cloth clothing.");
     }
-    public wizardShoes(int qual){
+    public wizardShoes(Quality qual){
         setQuality(qual);
         armorAdd = (int)(quality * 0.75);
         setPrice(11);

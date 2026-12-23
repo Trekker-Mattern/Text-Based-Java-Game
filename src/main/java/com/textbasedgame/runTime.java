@@ -9,6 +9,7 @@ import com.textbasedgame.items.consumableItems.throwingKnife;
 import com.textbasedgame.items.handItems.club;
 import com.textbasedgame.items.handItems.dagger;
 import com.textbasedgame.items.handItems.wand;
+import com.textbasedgame.items.equipables.Quality;
 import com.textbasedgame.monsters.*;
 import com.textbasedgame.playerFiles.*;
 import com.textbasedgame.util.response;
@@ -110,17 +111,17 @@ public class runTime
 
     private static void givePlayerStartingItems(){
         if(player.strength > player.intelligence && player.strength > player.agility){
-            player.addItemToPlayer(new club(1), true);
+            player.addItemToPlayer(new club(Quality.BAD), true);
         }
         else if(player.intelligence > player.strength && player.intelligence > player.agility){
-            player.addItemToPlayer(new wand(1), true);
+            player.addItemToPlayer(new wand(Quality.BAD), true);
         }
         else if(player.agility > player.strength && player.agility > player.intelligence){
-            player.addItemToPlayer(new dagger(1), true);
+            player.addItemToPlayer(new dagger(Quality.BAD), true);
             player.addItemToPlayer(new throwingKnife());
         }
         else{
-            player.addItemToPlayer(new club(1), true);
+            player.addItemToPlayer(new club(Quality.BAD), true);
         }
 
     }

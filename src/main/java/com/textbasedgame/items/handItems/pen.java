@@ -32,7 +32,7 @@ public class pen extends holdables{
         }
         
     }
-    public pen(int qual){
+    public pen(Quality qual){
         setQuality(qual);
         damage = (int)(createDamage()*1.2);
         setPrice(40);

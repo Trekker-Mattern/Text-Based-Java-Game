@@ -24,7 +24,7 @@ public class wizardHat extends headArmor {
         buffs.add(new pair<>(buffTypes.INTELLIGENCE, 1));
         setDescription("A silky and smooth pointy hat. Fairly unremarkable but renowned for its ability to channel magic through the wearer. Its powers could certainly be amplified with a full cloak and shoes.");
     }
-    public wizardHat(int qual){
+    public wizardHat(Quality qual){
         setQuality(qual);
         armorAdd = (int)(quality * 1.2);
         equipmentSetName = "Wizard Set";

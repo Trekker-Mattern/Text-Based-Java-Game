@@ -24,7 +24,7 @@ public class wizardCloak extends chestArmor {
         setDescription("A light cloak that adds minimal protection but embues the user with some extra unseen powers. When running your hands over the fabric you feel the urge to collect and wear the full set of clothes.");
     }
     
-    public wizardCloak(int qual) {
+    public wizardCloak(Quality qual) {
         setQuality(qual);
         armorAdd = (int)(quality * 1.2);
         equipmentSetName = "Wizard Set";

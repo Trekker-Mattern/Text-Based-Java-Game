@@ -21,10 +21,10 @@ public class dagger extends holdables{
         setName("Dagger");
         setDMGType(damageTypes.STRENGTH);
     }
-    public dagger(int qual){
+    public dagger(Quality qual){
         setQuality(qual);
         damage = (int)(0.7 * createDamage());
-        buffs.add(new pair<>(buffTypes.AGILITY, 2*qual));
+        buffs.add(new pair<>(buffTypes.AGILITY, (int)(2*qual.getMultiplier())));
         setPrice(15);
         setName("Dagger");
         setDMGType(damageTypes.STRENGTH);

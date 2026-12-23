@@ -10,6 +10,7 @@ import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.response;
 import com.textbasedgame.world.shopitems;
+import com.textbasedgame.items.equipables.Quality;
 public class chestRoom extends Room {
     private static final imageIDs roomID = imageIDs.CHESTROOM;
     @Override
@@ -52,7 +53,7 @@ public class chestRoom extends Room {
                                 gui.printOnGameSide("You use one of your keys to open the chest.");
                                 itm.Use();
                                 gui.printOnGameSide("You open the chest revealing a new piece of equipment!");
-                                player.addItemToPlayer(new spartanSpear(5));
+                                player.addItemToPlayer(new spartanSpear(Quality.EXCELLENT));
                                 return;
                             }
 

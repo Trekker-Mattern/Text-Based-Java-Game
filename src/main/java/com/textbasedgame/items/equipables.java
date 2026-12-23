@@ -11,47 +11,57 @@ import com.textbasedgame.playerFiles.player.buffTypes;
 import com.textbasedgame.util.pair;
 import com.textbasedgame.util.TrekkerMath;
 
+
 public abstract class equipables extends item {
     protected boolean equipped = false;
+
+    @Deprecated
     protected String qualityString;
+
+    @Deprecated
     protected int quality;
+
     public ArrayList<pair<buffTypes, Integer>> buffs;
     protected String equipmentSetName;
+    protected Quality qualityEnum;
 
-    
+    public enum Quality{
+        BAD(0.65), MEDIOCRE(0.75), FINE(1.0), GOOD(1.1), EXCELLENT(1.25), PERFECT(1.375);
+
+        private final double multiplier;
+        Quality(double multiplier) {
+            this.multiplier = multiplier;
+        }
+        public double getMultiplier() {
+            return multiplier;
+        }
+        public String toString() {
+            return Character.toUpperCase(this.name().charAt(0)) + this.name().toLowerCase().substring(1);
+        }
+    }    
+
     
     public equipables(){
         quality = (int)(TrekkerMath.randomInt(7,1));
-        setQuality(quality);
+        qualityEnum = Quality.values()[quality - 1];
+        setQuality(qualityEnum);
         buffs = new ArrayList<>();
     }
     
     public pair<buffTypes,Integer> getSetBuff(){return new pair<>(null, null);}
 
-    public final void setQuality(int x){
-		assert(x > 0 && x < 7);
-        quality = x;
-        //1.bad 2.mediocre 3.fine 4.good 5.excellent 6.perfect
-        switch(x){
-            case 1 : qualityString = "Bad"; break;
-            case 2 : qualityString = "Mediocre"; break;
-            case 3 : qualityString = "Fine"; break;
-            case 4 : qualityString = "Good"; break;
-            case 5 : qualityString = "Excellent"; break;
-            case 6 : qualityString = "Perfect"; break;
+    public final void setQuality(Quality qualityEnum){
+        this.qualityEnum = qualityEnum;
+        switch(qualityEnum){
+            case BAD : qualityString = "Bad"; quality = 1; break;
+            case MEDIOCRE : qualityString = "Mediocre"; quality = 2; break;
+            case FINE : qualityString = "Fine"; quality = 3; break;
+            case GOOD : qualityString = "Good"; quality = 4; break;
+            case EXCELLENT : qualityString = "Excellent"; quality = 5; break;
+            case PERFECT : qualityString = "Perfect"; quality = 6; break;
         }
     }
-    public double getQualityMultiplier(){
-        switch(quality){
-            case 1 : return 0.65;
-            case 2 : return 0.75;
-            case 3 : return 1;
-            case 4 : return 1.1;
-            case 5 : return 1.25;
-            case 6 : return 1.375;
-        }
-        return 1;
-    }
+  
     @Override
     public void Use(){
         if(!equipped){
@@ -74,11 +84,19 @@ public abstract class equipables extends item {
     public void setEquipped(boolean setEq){
         equipped = setEq;
     }
+
+    @Deprecated
     public String getQuality(){
         return qualityString;
     }
+    @Deprecated
     public int getQualityInt(){
         return quality;
+    }
+
+
+    public Quality getQualityEnum(){
+        return qualityEnum;
     }
     @Override
     public String toString(){

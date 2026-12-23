@@ -572,10 +572,11 @@ public abstract class player {
         int monsterDamage;
         boolean monsterMiss;
         double monsterMultiplyer = 1;
-        double missExponential = 2.2;
+        final double missExponential = 2.2;
+        final double levelDifferenceMultiplier = 0.15;
         //Did monster miss
-        double diff = (m.getLevel() - playerLevel) + 0.5 * (m.getSpeed() - agility);
-        double hitChance = 1 / (1 + Math.exp(-(missExponential + 0.15 * diff)));
+        double diff = (m.getLevel() - playerLevel) + 0.5 * (m.getSpeed() - agility);  // This value determines the difference in ability between monster and player.
+        double hitChance = Math.max(0.001, 1 / (1 + Math.exp(-(missExponential + levelDifferenceMultiplier * diff))));
         if(TrekkerMath.randomDouble(1, 0) > hitChance){
             monsterMiss = true;
         }
@@ -588,18 +589,11 @@ public abstract class player {
             return 0;
         }
 
-
         /// This is to account for monster misses
- 
         monsterDamage = (int)(m.getStrength() * monsterMultiplyer);
 
-
-        ///////////
         /// After armor damage on player
-        /// //////////
-
         monsterDamage =(int)(monsterDamage / ((((double)getArmor() + 10) / 10)  * 1.25));
-
 
         if(monsterDamage >= health){
             death(m, monsterDamage);
@@ -611,13 +605,20 @@ public abstract class player {
         gui.updatePlayerSide();
         return monsterDamage;
     }
+
     ///// TODO: Change how crits work
     public static int damageDone(){
         double multiplier;
         boolean playerMiss = false;
         boolean playerCrit = false;
         
-        if(TrekkerMath.randomDouble(playerLevel, getAgility()*2) < playerLevel/3){
+        double missValCheck = TrekkerMath.randomDouble(playerLevel, Math.clamp(getAgility()*2, 0, playerLevel));
+        
+        if(missValCheck < playerLevel/8){
+            multiplier = 0;
+            playerMiss = true;
+        }
+        else if(missValCheck < playerLevel/4){
             playerMiss = true;
             multiplier = TrekkerMath.randomDouble(.9, .2);
         }
@@ -628,11 +629,13 @@ public abstract class player {
         else {
             multiplier = 1;
         }
+
+        //Print out the result of the accuracy 
         if(playerMiss == true){
             if(multiplier != 0){
                 gui.printOnGameSide("You swing and only graze the monster but it still does damage.");
             }
-            if(multiplier == 0){
+            else{
                 gui.printOnGameSide("You completely miss on your attack hitting nothing but air.");
             }
         }

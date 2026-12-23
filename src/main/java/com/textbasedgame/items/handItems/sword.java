@@ -20,7 +20,7 @@ public class sword extends holdables {
         setDMGType(damageTypes.STRENGTH);
         
     }
-    public sword(int qual){
+    public sword(Quality qual){
         setQuality(qual);
         damage = (int)(createDamage()*1.1);
         setPrice(30);

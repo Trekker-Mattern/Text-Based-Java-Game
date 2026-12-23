@@ -23,7 +23,7 @@ public class spartanHelmet extends headArmor {
         buffs.add(new pair<>(buffTypes.STRENGTH, 1));
         setDescription("A bronze helmet with a bright red and black headress. You feel power course through you as you place the helmet on your head. After a look in the mirror you decide you look fairly intimidating, but you could be so much stronger if you found the rest of ancient greek set.");
     }
-    public spartanHelmet(int qual){
+    public spartanHelmet(Quality qual){
         setQuality(qual);
         armorAdd = (int)(quality * 1.8);
         equipmentSetName = "Spartan Set";
