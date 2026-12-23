@@ -62,11 +62,12 @@ public class runTime
         }
         monsterArrayList.createMonsterList();
         gui.setupGui();
-        (new TitleScreen()).openScreen();
-        synchronized(TitleScreen.class){
+        TitleScreen titleScreen = new TitleScreen();
+        titleScreen.openScreen();
+        synchronized(titleScreen){
             while(TitleScreen.gameOpened == false){
                 try{
-                    TitleScreen.class.wait();
+                    titleScreen.wait();
                 }
                 catch(Exception e){
                     System.out.println("Error waiting for title screen to open: " + e.getMessage());

@@ -56,6 +56,13 @@ public class TitleScreen extends Screen{
         gui.frame.setVisible(true);
     }
 
+    public void notifyGame(){
+        synchronized(this){
+            gameOpened = true;
+            gui.runGui();
+            this.notify();
+        }
+    }
     
 }
 

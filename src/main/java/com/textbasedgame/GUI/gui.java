@@ -134,7 +134,8 @@ public class gui {
         frame.add(mainPanel);
         frame.getRootPane().setDefaultButton(inputPanel.getInputButton());
 
-        
+        frame.revalidate();
+        frame.repaint();
     }
 
     public static void setInput(String input){
