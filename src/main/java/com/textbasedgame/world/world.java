@@ -75,6 +75,7 @@ public abstract class world {
         else if(Ans.contains("potions") && GameProgressWrapper.gameProgress.potionBagUnlocked){
             potionsMenu();
         }
+
     }
 
     private static void potionsMenu(){

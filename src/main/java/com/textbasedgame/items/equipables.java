@@ -87,11 +87,11 @@ public abstract class equipables extends item {
 
     @Deprecated
     public String getQuality(){
-        return qualityString;
+        return qualityEnum.toString();
     }
     @Deprecated
     public int getQualityInt(){
-        return quality;
+        return qualityEnum.ordinal() + 1;
     }
 
 

@@ -405,8 +405,6 @@ public abstract class player {
     /// 
     //////////////////////////
     
-    
-
     public static void updateBuffs(){
 
         for(int i = 0; i < buffs.size(); i++){
@@ -450,41 +448,17 @@ public abstract class player {
         int totalpts = 0; //points spent
         while(totalpts < totalMaxStartingSkills){
             
-            gui.printOnGameSide("How many points would you like to allocate to strength?");
-            gui.printOnGameSide("You have " + (totalMaxStartingSkills-totalpts) + " left to spend");
-                
-            int temp = response.parseInt(gui.getInput(), false, true);
-            if(temp <= (totalMaxStartingSkills-totalpts)){
-                stpts += temp;
-                totalpts += temp;
-                gui.printOnGameSide("You allocate " + stpts + " to strength!");
-            }
-            else{
-                gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (totalMaxStartingSkills - totalpts));
-            }
+            int ptsAllocated = getPointsToAllocate("strength", totalpts, totalMaxStartingSkills); 
+            stpts += ptsAllocated;
+            totalpts += ptsAllocated;
+            
+            ptsAllocated = getPointsToAllocate("agility", totalpts, totalMaxStartingSkills); 
+            aglpts += ptsAllocated;
+            totalpts += ptsAllocated;
 
-            gui.printOnGameSide("How many points would you like to allocate to agility?");
-            gui.printOnGameSide("You have " + (totalMaxStartingSkills-totalpts) + " left to spend");
-            temp = response.parseInt(gui.getInput(), false, true);
-            if(temp <= (totalMaxStartingSkills - totalpts)){
-                aglpts += temp;
-                totalpts += temp;
-                gui.printOnGameSide("You allocate " + aglpts + " to agility!");
-            }
-            else{
-                gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (totalMaxStartingSkills - totalpts));
-            }
-            gui.printOnGameSide("How many points would you like to allocate to intelligence?");
-            gui.printOnGameSide("You have " + (totalMaxStartingSkills-totalpts) + " left to spend");
-            temp = response.parseInt(gui.getInput(), false, true);
-            if(temp <= (totalMaxStartingSkills - totalpts)){
-                intpts += temp;
-                totalpts += temp;
-                gui.printOnGameSide("You allocate " + intpts + " to intelligence!");
-            }
-            else{
-                gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (totalMaxStartingSkills - totalpts));
-            }
+            ptsAllocated = getPointsToAllocate("intelligence", totalpts, totalMaxStartingSkills); 
+            intpts += ptsAllocated;
+            totalpts += ptsAllocated;
 
             if(totalpts < totalMaxStartingSkills){
                 while(true){
@@ -505,6 +479,20 @@ public abstract class player {
         
         allocateSkillPoints(stpts, aglpts, intpts);
         gui.updatePlayerSide();
+    }
+
+    private static int getPointsToAllocate(String attribute, int currentTotal, int totalMaxStartingSkills){
+        gui.printOnGameSide("How many points would you like to allocate to " + attribute + "?");
+        gui.printOnGameSide("You have " + (totalMaxStartingSkills-currentTotal) + " left to spend");
+        int temp = response.parseInt(gui.getInput(), false, true);
+        if(temp <= (totalMaxStartingSkills - currentTotal) && temp != -1){
+            currentTotal += temp;
+            gui.printOnGameSide("You allocate " + temp + " to " + attribute + "!");
+        }
+        else{
+            gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (totalMaxStartingSkills - currentTotal));
+        }
+        return temp;
     }
 
 

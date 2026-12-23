@@ -13,22 +13,17 @@ public class selectionMenu{
 	 */
 	public static Integer selectScreenToInteger(ArrayList<?> list, String resp)  {
 	
-		try{
-			Integer retVal = response.parseInt(resp, false, false);
-			if(retVal == -1 || retVal >= list.size()){
-				return -1;
-			}
+		Integer retVal = response.parseInt(resp, false, false);
+		if(retVal <= list.size() && retVal > 0){
 			return retVal-1;
 		}
-		catch(NumberFormatException e){
-			int count = 0;
-			for (Object object : list) {
-				if (object == null) continue;
-				if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
-					return count;
-				}
-				count++;
+		int count = 0;
+		for (Object object : list) {
+			if (object == null) continue;
+			if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
+				return count;
 			}
+			count++;
 		}
 		return -1;	
 	}
@@ -40,22 +35,17 @@ public class selectionMenu{
 	 */
 	public static Integer selectScreenToInteger(Object[] list, String resp)  {
 	
-		try{
-			Integer retVal = response.parseInt(resp, false, false);
-			if(retVal == -1 || retVal >= list.length){
-				return -1;
-			}
+		Integer retVal = response.parseInt(resp, false, false);
+		if(retVal <= list.length && retVal > 0){
 			return retVal-1;
 		}
-		catch(NumberFormatException e){
-			int count = 0;
-			for (Object object : list) {
-				if(object == null) continue;
-				if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
-					return count;
-				}
-				count++;
+		int count = 0;
+		for (Object object : list) {
+			if(object == null) continue;
+			if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
+				return count;
 			}
+			count++;
 		}
 		return -1;	
 	}

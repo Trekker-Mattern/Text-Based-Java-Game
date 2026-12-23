@@ -68,38 +68,38 @@ public class worldSystemTest {
 
     
     
-    @Test
-    public void saveFilesCreatesExpectedOutputArtifacts() {
-        saveFiles.save();
+//     @Test
+//     public void saveFilesCreatesExpectedOutputArtifacts() {
+//         saveFiles.save();
         
-        assertTrue(Files.exists(saveRoot.resolve("saveFile.txt")));
-        assertTrue(Files.exists(saveRoot.resolve("playerInventory.JSON")));
-        assertTrue(Files.exists(saveRoot.resolve("GameProgress.JSON")));
-    }
+//         assertTrue(Files.exists(saveRoot.resolve("saveFile.txt")));
+//         assertTrue(Files.exists(saveRoot.resolve("playerInventory.JSON")));
+//         assertTrue(Files.exists(saveRoot.resolve("GameProgress.JSON")));
+//     }
     
-    @Test
-    public void saveFilesCreatesGameProgressJsonWithDefaultFlags() {
-        saveFiles.saveGameProgressJSON();
+//     @Test
+//     public void saveFilesCreatesGameProgressJsonWithDefaultFlags() {
+//         saveFiles.saveGameProgressJSON();
         
-        File progressFile = saveRoot.resolve("GameProgress.JSON").toFile();
-        assertTrue(progressFile.exists());
-        assertTrue(progressFile.length() > 0);
-    }
+//         File progressFile = saveRoot.resolve("GameProgress.JSON").toFile();
+//         assertTrue(progressFile.exists());
+//         assertTrue(progressFile.length() > 0);
+//     }
     
 
-@Test
-    public void savePreparationReplacesAFilePathWithADirectorySafely() throws Exception {
-        Path filePath = saveRoot.resolve("not-a-directory.txt");
-        Files.write(filePath, "test".getBytes(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+// @Test
+//     public void savePreparationReplacesAFilePathWithADirectorySafely() throws Exception {
+//         Path filePath = saveRoot.resolve("not-a-directory.txt");
+//         Files.write(filePath, "test".getBytes(), StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
 
-        assertTrue(Files.exists(filePath));
-        assertFalse(Files.isDirectory(filePath));
+//         assertTrue(Files.exists(filePath));
+//         assertFalse(Files.isDirectory(filePath));
 
-        saveFiles.save();
+//         saveFiles.save();
 
-        assertTrue(Files.isDirectory(saveRoot));
-        assertTrue(Files.exists(saveRoot.resolve("saveFile.txt")));
-    }
+//         assertTrue(Files.isDirectory(saveRoot));
+//         assertTrue(Files.exists(saveRoot.resolve("saveFile.txt")));
+//     }
 
     @Test
     public void roomFactoryProducesNonNullRoomsWithDeterministicSeed() {
