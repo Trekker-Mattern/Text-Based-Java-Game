@@ -26,10 +26,6 @@ public abstract class roomFactory {
         int randNum = TrekkerMath.seededRandomInt(3, 0, seededRand);
         //System.out.println("getRoom Random Number -- " + randNum);
 
-        if(world.stageNum % 10 == 9){
-            return new bossMonsterRoom();
-        }
-
         if(randNum == 0){
             try{
                 Constructor<? extends Room> ctor = getWeightedRoomClass(seededRand).getDeclaredConstructor();
@@ -102,6 +98,9 @@ public abstract class roomFactory {
     }
 
     public static Room getNextRoom(){
+        if(world.stageNum % 10 == 9){
+            return new bossMonsterRoom();
+        }
         if(roomQueue.isEmpty()){
             throw new IllegalStateException("Room queue is empty. Please RESTART the game with a new seed to generate a new room queue.");
         }

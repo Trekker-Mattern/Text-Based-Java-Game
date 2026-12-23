@@ -92,7 +92,7 @@ public abstract class player {
         maxHealth = (int)((double)(strength + 1) * (luck+1)) + 10;
         health = maxHealth;
         intelligence = (int)(TrekkerMath.randomInt(totalMaxStartingSkills - strength,0));
-        agility = (totalMaxStartingSkills - (strength + agility));
+        agility = (totalMaxStartingSkills - (strength + intelligence));
 
     }
     
@@ -376,14 +376,11 @@ public abstract class player {
 
 
     /////////////////////////////
-    /// 
-    /// Dont ask me how this works it just does probably
     /// Returns the pair with buffType and Integer if there is a buff; if not returns null;
     /// /////////////////////////
-	
     public static pair<buffTypes, Integer> getArmorSetBuff(){
 
-        // For every item that is equipped, get the class names for the set, check all equipped items for the class (anyMatch) if all are there return the class?
+        // For every item that is equipped, get the class names for the set, check all equipped items for the class (anyMatch) if all are there return the buff from the set
         for(equipables e : equippedItems){
             if(e instanceof holdables || e == null){
                 continue;
@@ -442,6 +439,7 @@ public abstract class player {
 
 	/**
 	 * Long function for allocating skill points
+     * Only should run once at the start of the game
 	 */
     public static void playerPointAllocation(){
 
@@ -563,12 +561,22 @@ public abstract class player {
     ///  Damage!
     /// ////////////////////////
 
+    /**
+     * Calculates the damage to be taken by the player from a monster 
+     * Does not apply damage to the player, just returns the damage to be taken
+     * @param m The monster that is attacking the player
+     * @return int damage to be taken by the player
+     */
     public static int damageTaken(monster m){
+
         int monsterDamage;
         boolean monsterMiss;
         double monsterMultiplyer = 1;
+        double missExponential = 2.2;
         //Did monster miss
-        if(TrekkerMath.randomInt(100, (agility * 2) - m.getSpeed()*2) > 90){
+        double diff = (m.getLevel() - playerLevel) + 0.5 * (m.getSpeed() - agility);
+        double hitChance = 1 / (1 + Math.exp(-(missExponential + 0.15 * diff)));
+        if(TrekkerMath.randomDouble(1, 0) > hitChance){
             monsterMiss = true;
         }
         else{
@@ -580,9 +588,9 @@ public abstract class player {
             return 0;
         }
 
-        //////
+
         /// This is to account for monster misses
-        /// 
+ 
         monsterDamage = (int)(m.getStrength() * monsterMultiplyer);
 
 
@@ -707,7 +715,7 @@ public abstract class player {
     /// Levels
     /// //////////////////
     private static void levelPrompt(){
-        if(xp > xpToLevelUp){
+        if(xp >= xpToLevelUp){
             gui.printOnGameSide("Which stat would you like to level up?");
             gui.printOnGameSide("Your options are, Strength, Agility, Intelligence, or Health");
             

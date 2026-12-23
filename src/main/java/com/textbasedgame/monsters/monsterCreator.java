@@ -112,7 +112,7 @@ public class monsterCreator {
     }
 
     public static int createMonsterLevel(){
-        int baseCalc = (int)(world.stageNum * TrekkerMath.randomDouble(2, .5));
+        int baseCalc = (int)(world.stageNum * TrekkerMath.randomDouble(1.25, 0.75));
 
         if(baseCalc < 6){
             baseCalc = 5;

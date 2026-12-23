@@ -81,10 +81,6 @@ public abstract class world {
         roomFactory.getCauldronRoom().openRoom();
     }
     
-    
-
-    
-
     private static void openDungeon(){
         if(stageNum % 5 == 0 && AREANUM < areas.length - 1){
             changeArea();
@@ -97,10 +93,6 @@ public abstract class world {
         stageNum++;
         player.update();
     }
-
-    
-
-
 
 	/**
 	 * Opens a prompt on the GUI to query the users items
@@ -158,5 +150,4 @@ public abstract class world {
         }
         monsterArrayList.updateMonsterArrayListOnAreaUpdate();
     }
-
 }

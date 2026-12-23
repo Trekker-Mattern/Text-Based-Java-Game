@@ -54,7 +54,7 @@ This document summarizes the functions that control startup, persistence, progre
 | `roomFactory.getNextRoom()` | `src/main/java/com/textbasedgame/world/roomFactory.java` | Returns the current room and appends a new future room. | Throws if the queue is empty. |
 | `roomFactory.regenerateRoomQueue()` | `src/main/java/com/textbasedgame/world/roomFactory.java` | Rebuilds the room queue from the current seeded random source. | Used after death and other reset-style flows. |
 | `roomFactory.getRandomRoom(Random)` | `src/main/java/com/textbasedgame/world/roomFactory.java` | Chooses either a monster room or a special room. | Stage 9 forces a boss room. |
-| `roomFactory.getWeightedRoomClass(Random)` | `src/main/java/com/textbasedgame/world/roomFactory.java` | Applies the tier weighting for special rooms. | Current weighting is tier 0 = 40%, tier 1 = 30%, tier 2 = 20%, tier 3 = 10%. |
+| `roomFactory.getWeightedRoomClass(Random)` | `src/main/java/com/textbasedgame/world/roomFactory.java` | Applies the tier weighting for special rooms. | Current weighting is tier 0 = 45%, tier 1 = 38%, tier 2 = 15%, tier 3 = 2%. |
 
 ## Player Progression And Combat
 

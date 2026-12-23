@@ -13,7 +13,6 @@ import com.textbasedgame.util.selectionMenu;
 
 public class baseMonsterRoom extends Room{
     private static final imageIDs roomID = imageIDs.CAVE;
-
     private monster m;
 
     public baseMonsterRoom(){
@@ -118,7 +117,7 @@ public class baseMonsterRoom extends Room{
                 if(player.getAgility() < m.getSpeed()){
                     m.printMonster();
                     gui.printOnGameSide("While you use your item the monster attacks");
-                    player.damageTaken(m);
+                    player.health -= player.damageTaken(m);
                 }
             }
         }

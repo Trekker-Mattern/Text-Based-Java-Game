@@ -7,6 +7,7 @@ import com.textbasedgame.util.response;
 public class enterButtonListener implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
+        boolean consoleCommand = false;
         String input = gui.inputPanel.textField.getText();
 
         if(response.quit(input)){
@@ -15,15 +16,20 @@ public class enterButtonListener implements ActionListener {
         else if(input.toLowerCase().contains("list buffs") || input.toLowerCase().equals("-lb"))
         {
             gui.listBuffs();
+            consoleCommand = true;
         }
         else if(input.toLowerCase().contains("show raw stats") || input.toLowerCase().equals("-srs")){
             gui.showRawStats();
+            consoleCommand = true;
         }
         else if(input.toLowerCase().equals("clear") || input.toLowerCase().equals("-c")){
             gui.clearTopTextBox();
+            consoleCommand = true;
         }
 
-        gui.inputPanel.textField.setText("");
+        if(!consoleCommand){
+            gui.inputPanel.textField.setText("");
+        }
         gui.setInput(input); // Send input to backend
     }
 

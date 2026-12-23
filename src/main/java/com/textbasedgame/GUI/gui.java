@@ -193,9 +193,11 @@ public class gui {
         }
     }
     public static void showRawStats(){
-        gui.printOnGameSide(Integer.toString(player.strength));
-        gui.printOnGameSide(Integer.toString(player.agility));
-        gui.printOnGameSide(Integer.toString(player.intelligence));
+        pushOldText();
+        gui.printOnGameSide("--- Showing Raw Stats ---");
+        gui.printOnGameSide("Strength:" + Integer.toString(player.strength));
+        gui.printOnGameSide("Agility:" + Integer.toString(player.agility));
+        gui.printOnGameSide("Intelligence:" + Integer.toString(player.intelligence));
     }
 
     public static void updateImage(){
