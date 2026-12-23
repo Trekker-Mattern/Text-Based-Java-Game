@@ -679,7 +679,7 @@ public abstract class player {
 
         if(LHandDMGType == RHandDMGType){
             int dmg = LHandDMG + RHandDMG;
-            dmg *= 1.35;
+            dmg *= 1.15;
             dmg *= multiplier;
             return dmg;
         }

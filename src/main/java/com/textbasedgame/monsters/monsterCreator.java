@@ -96,7 +96,7 @@ public class monsterCreator {
             return (int)(TrekkerMath.randomDouble(1.5, .75) * (monsterLevel) + 1);
         }
         else{
-            return (int)(TrekkerMath.randomDouble(1.5, .75) * (monsterLevel / monsterLevelDivider) + 1);
+            return (int)(TrekkerMath.randomDouble(1.5, .75) * (monsterLevel) + 1);
         }
     }
 

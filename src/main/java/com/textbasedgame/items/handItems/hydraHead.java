@@ -18,7 +18,7 @@ public class hydraHead extends holdables {
         setName("Hydra Head");
         setPrice(100);
         setQuality(6);
-        damage = 2*quality;
+        damage = (int)(createDamage()*1.2);
     }
 
     

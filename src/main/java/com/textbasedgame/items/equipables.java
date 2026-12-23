@@ -41,6 +41,17 @@ public abstract class equipables extends item {
             case 6 : qualityString = "Perfect"; break;
         }
     }
+    public double getQualityMultiplier(){
+        switch(quality){
+            case 1 : return 0.65;
+            case 2 : return 0.75;
+            case 3 : return 1;
+            case 4 : return 1.1;
+            case 5 : return 1.25;
+            case 6 : return 1.375;
+        }
+        return 1;
+    }
     @Override
     public void Use(){
         if(!equipped){

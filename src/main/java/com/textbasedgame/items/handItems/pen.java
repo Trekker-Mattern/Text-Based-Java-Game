@@ -13,14 +13,15 @@ public class pen extends holdables{
     private int damage;
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Pen", "Strength", "Sharp", "Slicing", "Intelligence", "Stabbing"));
     private boolean isPen = false;
-    //baseDmg = 2.5*quality;
+    private int baseDmg;
     // penDmg = 1
 
     public pen(){
-        damage = (int)(2.5*quality);
+        damage = (int)(createDamage()*1.2);
         setPrice(40);
         setName("Pen");
         setDMGType(damageTypes.INTELLIGENCE);
+        baseDmg = damage;
 
         if(TrekkerMath.randomInt(1,0) == 1){
             isPen = false;
@@ -33,11 +34,11 @@ public class pen extends holdables{
     }
     public pen(int qual){
         setQuality(qual);
-        damage = (int)(2.5*quality);
+        damage = (int)(createDamage()*1.2);
         setPrice(40);
         setName("Pen");
         setDMGType(damageTypes.INTELLIGENCE);
-
+        baseDmg = damage;
     }
     @Override
     public int getItemDamage(){
@@ -48,7 +49,7 @@ public class pen extends holdables{
         
         if(TrekkerMath.randomInt(1,0) == 1){
             if(isPen){gui.printOnGameSide("The Pen transforms into a formidable sword!");}
-            damage = (int)(2.5*quality);
+            damage = baseDmg;
             isPen = false;
         }
         else{

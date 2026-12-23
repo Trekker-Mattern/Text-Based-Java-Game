@@ -11,7 +11,7 @@ public class club extends holdables {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Strength", "Blunt", "Club", "Wood"));
 
     public club(){
-        damage = (int)(1.7*quality);
+        damage = (int)createDamage();
         setPrice(30);
         setName("Club");
         setDMGType(damageTypes.STRENGTH);
@@ -19,7 +19,7 @@ public class club extends holdables {
     }
     public club(int qual){
         setQuality(qual);
-        damage = (int)(1.7*quality);
+        damage = (int)createDamage();
         setPrice(30);
         setName("Club");
         setDMGType(damageTypes.STRENGTH);

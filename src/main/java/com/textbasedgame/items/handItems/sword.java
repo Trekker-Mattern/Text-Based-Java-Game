@@ -14,7 +14,7 @@ public class sword extends holdables {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Sword", "Strength", "Sharp", "Slicing"));
 
     public sword(){
-        damage = 2*quality;
+        damage = (int)(createDamage()*1.1);
         setPrice(30);
         setName("Sword");
         setDMGType(damageTypes.STRENGTH);
@@ -22,7 +22,7 @@ public class sword extends holdables {
     }
     public sword(int qual){
         setQuality(qual);
-        damage = 2*quality;
+        damage = (int)(createDamage()*1.1);
         setPrice(30);
         setName("Sword");
         setDMGType(damageTypes.STRENGTH);

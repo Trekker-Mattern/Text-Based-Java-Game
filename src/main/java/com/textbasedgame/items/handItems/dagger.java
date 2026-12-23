@@ -15,7 +15,7 @@ public class dagger extends holdables{
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Dagger", "Strength", "Agility", "Sharp", "Slicing", "Stabbing"));
 
     public dagger(){
-        damage = (int)(quality * 1.3);
+        damage = (int)(0.7 * createDamage());
         buffs.add(new pair<>(buffTypes.AGILITY, 2*quality));
         setPrice(15);
         setName("Dagger");
@@ -23,7 +23,7 @@ public class dagger extends holdables{
     }
     public dagger(int qual){
         setQuality(qual);
-        damage = (int)(quality * 1.3);
+        damage = (int)(0.7 * createDamage());
         buffs.add(new pair<>(buffTypes.AGILITY, 2*qual));
         setPrice(15);
         setName("Dagger");

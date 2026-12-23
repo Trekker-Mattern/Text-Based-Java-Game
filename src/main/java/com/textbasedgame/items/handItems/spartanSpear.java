@@ -18,7 +18,7 @@ public class spartanSpear extends holdables{
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Spartan Spear", "Strength", "Sharp", "Stabbing", "Impaling", "Long"));
 
     public spartanSpear(){
-        damage =(int)(2.4*quality);
+        damage = (int)(createDamage()*1.6);
         setPrice(50);
         setName("Spartan Spear");
         setDMGType(damageTypes.STRENGTH);
@@ -27,7 +27,7 @@ public class spartanSpear extends holdables{
     }
     public spartanSpear(int qual){
         setQuality(qual);
-        damage =(int)(2.4*quality);
+        damage =(int)(createDamage()*1.6);
         setPrice(50);
         setName("Spartan Spear");
         setDMGType(damageTypes.STRENGTH);

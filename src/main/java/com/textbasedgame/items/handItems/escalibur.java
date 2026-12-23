@@ -16,7 +16,7 @@ public class escalibur extends holdables {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Sword", "Strength", "Sharp", "Slicing", "Holy", "Magical"));
 
     public escalibur(){
-        damage = (int)(2.2*7);
+        damage = (int)(createDamage()*1.25);
         setPrice(60);
         setName("Escalibur");
         setDMGType(damageTypes.STRENGTH);

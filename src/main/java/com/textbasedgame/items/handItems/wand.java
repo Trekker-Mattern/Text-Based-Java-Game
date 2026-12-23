@@ -13,14 +13,14 @@ public class wand extends holdables {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Intelligence", "Staff", "Ranged", "Magic"));
 
     public wand(){
-        damage = 2*quality;
+        damage = (int)(createDamage()*0.9);
         setPrice(10);
         setName("Wand");
         setDMGType(damageTypes.INTELLIGENCE);
     }
     public wand(int qual){
         setQuality(qual);
-        damage = 2*quality;
+        damage = (int)(createDamage()*0.9);
         setPrice(10);
         setName("Wand");
         setDMGType(damageTypes.INTELLIGENCE);  

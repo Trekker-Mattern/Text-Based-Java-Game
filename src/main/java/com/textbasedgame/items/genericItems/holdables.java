@@ -2,6 +2,7 @@ package com.textbasedgame.items.genericItems;
 import com.textbasedgame.items.equipables;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.playerFiles.player;
+import com.textbasedgame.world.world;
 
 public abstract class holdables extends equipables{
     protected damageTypes DMGtype;
@@ -51,5 +52,9 @@ public abstract class holdables extends equipables{
         return "Hands";
     }
 
-
+    public double createDamage(){
+        int stageAquiredAt = world.stageNum;
+        double damage = getQualityMultiplier() * (1 + (stageAquiredAt) * .25);
+        return damage;
+    }
 }
