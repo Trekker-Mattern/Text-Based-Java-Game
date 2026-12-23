@@ -88,5 +88,21 @@ public class response{
         if(response.contains("sell")){return true;}
         return false;
     }
+
+    public static Integer parseInt(String response, boolean negativeAllowed, boolean zeroAllowed){
+        try{
+            Integer retVal = Integer.parseInt(response);
+            if(!negativeAllowed && retVal < 0){
+                return -1;
+            }
+            if(!zeroAllowed && retVal == 0){
+                return -1;
+            }
+            return retVal;
+        }
+        catch(NumberFormatException e){
+            return -1;
+        }
+    }
 }
 

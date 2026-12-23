@@ -20,7 +20,27 @@ public class gambleRoom extends Room{
         gui.printOnGameSide("It looks like it takes a coin as a startup mechanism.");
         if(response.respondYes(gui.getInput("Insert Coin?"))){
             
-            gambleAmount = Integer.parseInt(gui.getInput("How many shmeckles would you like to gamble?"));
+            boolean acceptableValue = false;
+            while(acceptableValue == false){
+                gambleAmount = response.parseInt(gui.getInput("How many shmeckles would you like to gamble?"), true, true);
+                if(gambleAmount != -1){
+                    acceptableValue = true;
+                }
+                else{
+                    
+                    gui.printOnGameSide("Thats not a number, would you like to try again?");
+                    if(response.respondYes(gui.getInput())){continue;}
+                    else{
+                        gui.printOnGameSide("You walk away from the machine and continue on your journey");
+                        return;
+                    }
+                }
+            }
+
+            if(gambleAmount <= 0){
+                gui.printOnGameSide("A negative amount of money gambled? You shake off the thought and walk away from the machine");
+                return;
+            }
 
             if(player.gold >= gambleAmount){
                 player.gold -= gambleAmount;

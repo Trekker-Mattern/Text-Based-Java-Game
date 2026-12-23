@@ -66,7 +66,7 @@ public abstract class roomFactory {
     }
 
     private static Class<? extends Room> getWeightedRoomClass(Random seededRand){
-        //////// 45% T0 - 38% T1 - 15% T2 - 2% T3 ---- This was really fucked up. Diff between prev weight and next weight is the weight for the teir.
+        //////// 45% T0 - 38% T1 - 15% T2 - 2% T3 ---- This was really messed up. Diff between prev weight and next weight is the weight for the teir.
         
         int roomSelector;
         int weight = TrekkerMath.seededRandomInt(100, 0, seededRand);

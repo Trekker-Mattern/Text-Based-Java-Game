@@ -120,7 +120,7 @@ public abstract class player {
     
     //TODO: REFACTOR (use the enum as a variable for which thing to look for) 
     // BUFFS ARE (BUFFTYPE, BUFF STRENGTH, BUFF DURATION)
-    //Strength Getter
+    // Strength Getter
     public static int getStrength(){
         int val = strength;
         for(triple<buffTypes, Integer, Integer> b : buffs){
@@ -380,6 +380,7 @@ public abstract class player {
     /// Dont ask me how this works it just does probably
     /// Returns the pair with buffType and Integer if there is a buff; if not returns null;
     /// /////////////////////////
+	
     public static pair<buffTypes, Integer> getArmorSetBuff(){
 
         // For every item that is equipped, get the class names for the set, check all equipped items for the class (anyMatch) if all are there return the class?
@@ -439,10 +440,9 @@ public abstract class player {
     }
 
 
-    ///////////////////////////////////////////////////////////
-    //Long ass function for asking and allocating skill points
-    ///////////////////////////////////////////////////////////
-
+	/**
+	 * Long function for allocating skill points
+	 */
     public static void playerPointAllocation(){
 
         int stpts = 0;
@@ -455,7 +455,7 @@ public abstract class player {
             gui.printOnGameSide("How many points would you like to allocate to strength?");
             gui.printOnGameSide("You have " + (totalMaxStartingSkills-totalpts) + " left to spend");
                 
-            int temp = Integer.parseInt(gui.getInput());
+            int temp = response.parseInt(gui.getInput(), false, true);
             if(temp <= (totalMaxStartingSkills-totalpts)){
                 stpts += temp;
                 totalpts += temp;
@@ -467,7 +467,7 @@ public abstract class player {
 
             gui.printOnGameSide("How many points would you like to allocate to agility?");
             gui.printOnGameSide("You have " + (totalMaxStartingSkills-totalpts) + " left to spend");
-            temp = Integer.parseInt(gui.getInput());
+            temp = response.parseInt(gui.getInput(), false, true);
             if(temp <= (totalMaxStartingSkills - totalpts)){
                 aglpts += temp;
                 totalpts += temp;
@@ -478,32 +478,28 @@ public abstract class player {
             }
             gui.printOnGameSide("How many points would you like to allocate to intelligence?");
             gui.printOnGameSide("You have " + (totalMaxStartingSkills-totalpts) + " left to spend");
-            temp = Integer.parseInt(gui.getInput());
+            temp = response.parseInt(gui.getInput(), false, true);
             if(temp <= (totalMaxStartingSkills - totalpts)){
                 intpts += temp;
                 totalpts += temp;
                 gui.printOnGameSide("You allocate " + intpts + " to intelligence!");
             }
             else{
-                gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (10 - totalpts));
+                gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (totalMaxStartingSkills - totalpts));
             }
 
             if(totalpts < totalMaxStartingSkills){
-                int r = 0;
-                while(r == 0){
+                while(true){
                     gui.printOnGameSide("\nYou have " + (totalMaxStartingSkills-totalpts) + " left to spend. \nWould you like to go back and add points to the attributes?");
                     String userResponse = gui.getInput();
                     if(response.respondYes(userResponse)){
-                        r = 1;
                         break;
                     }
                     else if(response.respondNo(userResponse)){
-                        r = 2;
-                        break;
+                        allocateSkillPoints(stpts, aglpts, intpts);
+                        gui.updatePlayerSide();
+                        return;
                     }
-                }
-                if(r == 2){
-                    break;
                 }
             }
 
@@ -522,6 +518,10 @@ public abstract class player {
     ///////////////////////////////////////////////////
     // Fighting things
     ///////////////////////////////////////////////////
+	
+
+
+
     public static String getPlayerAttackString(){
         if (RHand != null){
             return RHand.getAttackString();
@@ -713,7 +713,7 @@ public abstract class player {
             
             String temp = gui.getInput();
             try {
-                int num = Integer.parseInt(temp) - 1;
+                int num = response.parseInt(temp, false, false);
                 if(num == 1){temp = "strength";}
                 else if(num == 2){temp = "agility";}
                 else if(num == 3){temp = "intelligence";}

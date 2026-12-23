@@ -32,7 +32,7 @@ public abstract class monsterArrayList {
     
     public static Class<? extends monster> getMonsterType(){
         
-        //////// 47% T0 - 38% T1 - 10% T2 - 5% T3 ---- This was really fucked up. Diff between prev weight and next weight is the weight for the tier.
+        //////// 47% T0 - 38% T1 - 10% T2 - 5% T3 ---- This was really messed up. Diff between prev weight and next weight is the weight for the tier.
         
         int roomSelector;
         int weight = TrekkerMath.randomInt(100, 0);

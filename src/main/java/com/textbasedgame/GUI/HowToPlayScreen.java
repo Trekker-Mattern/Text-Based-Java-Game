@@ -22,8 +22,8 @@ import com.textbasedgame.GUI.TitleScreen.TitleScreen;
 import com.textbasedgame.GUI.GUISegments.TitleScreenButtonBar;
 import com.textbasedgame.GUI.Styles.*;
 
-public class HowToPlayScreen {
-    public static void openScreen() {
+public class HowToPlayScreen extends Screen{
+    public void openScreen() {
         SwingUtilities.invokeLater(new Runnable() {
             @Override
             public void run() {
@@ -68,7 +68,7 @@ public class HowToPlayScreen {
                 howToPlayArea.setAlignmentX(Component.LEFT_ALIGNMENT);
                 contentPanel.add(howToPlayArea);
 
-				TitleScreenButtonBar buttonContainer = new TitleScreenButtonBar();	
+				TitleScreenButtonBar buttonContainer = new TitleScreenButtonBar(new HowToPlayScreen());	
 
                 mainPanel.add(contentPanel, BorderLayout.CENTER);
                 mainPanel.add(buttonContainer, BorderLayout.SOUTH);

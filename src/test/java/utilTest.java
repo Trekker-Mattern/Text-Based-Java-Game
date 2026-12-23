@@ -72,22 +72,20 @@ public class utilTest {
             assertTrue(randomValue >= 0 && randomValue <= 100, "Random value out of bounds: " + randomValue);
         }
     }
-	@Test 
-	public void testUISelector(){
-		ArrayList<String> list = new ArrayList<>(Arrays.asList("esoteric", "cab", "aab", "con", "contains"));
-		System.out.println("Testing UI Selector...");
-		assertTrue(selectionMenu.selectScreenToInteger(list, "contains") == list.indexOf("contains")+1);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "esoteric") == list.indexOf("esoteric")+1);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "2") == 2);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "John Cena") == -1);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "-5") == -2);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "15") == -2);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "5") == 5);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "0") == -2);
-		assertTrue(selectionMenu.selectScreenToInteger(list, "1") == 1);
+    @Test
+    public void testUISelector() {
+        ArrayList<String> options = new ArrayList<>(Arrays.asList("esoteric", "cab", "aab", "con", "contains"));
 
+        assertTrue(selectionMenu.selectScreenToInteger(options, "contains") == options.indexOf("contains"));
+        assertTrue(selectionMenu.selectScreenToInteger(options, "esoteric") == options.indexOf("esoteric"));
 
-        System.out.println("All tests passed successfully!");
+        assertTrue(selectionMenu.selectScreenToInteger(options, "2") == 1);
+        assertTrue(selectionMenu.selectScreenToInteger(options, "1") == 0);
+        assertTrue(selectionMenu.selectScreenToInteger(options, "5") == 4);
 
-	}
+        assertTrue(selectionMenu.selectScreenToInteger(options, "John Cena") == -1);
+        assertTrue(selectionMenu.selectScreenToInteger(options, "-5") == -1);
+        assertTrue(selectionMenu.selectScreenToInteger(options, "15") == -1);
+        assertTrue(selectionMenu.selectScreenToInteger(options, "0") == -1);
+    }
 }

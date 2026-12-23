@@ -59,48 +59,41 @@ public class shop {
 
 	private static void sellMenu(){
 		player.printPlayerItems();
-		gui.printOnGameSide("Which item would you like to sell?");
-		try{
-			int itemSell = Integer.parseInt(gui.getInput());
-			itemSell--; //adjust for 0 index
-			if(player.inventory.get(itemSell) instanceof equipables && ((equipables)player.inventory.get(itemSell)).isEquipped()){
-				player.inventory.get(itemSell).Use();
-			}
-			int sellPrice = (int)(player.inventory.get(itemSell).getPrice() * .75);
-			player.gold += sellPrice;
-			gui.printOnGameSide("You sell " + player.inventory.get(itemSell).getItemName() + " for " + sellPrice + " shmeckles");
-			player.inventory.remove(player.inventory.get(itemSell));
+		int itemSell = selectionMenu.selectScreenToInteger(player.inventory, gui.getInput("Which item would you like to sell?"));
+
+
+		if(itemSell == -1){
+			gui.printOnGameSide("You did not select a valid item.");
 			return;
 		}
-		catch(IndexOutOfBoundsException e){
-			gui.printOnGameSide("You dont have that many items you goof!");
-			return;
+		if(player.inventory.get(itemSell) instanceof equipables && ((equipables)player.inventory.get(itemSell)).isEquipped()){
+			player.inventory.get(itemSell).Use();
 		}
-		catch(NumberFormatException e){return;}
-	 
+		int sellPrice = (int)(player.inventory.get(itemSell).getPrice() * .75);
+		player.gold += sellPrice;
+		gui.printOnGameSide("You sell " + player.inventory.get(itemSell).getItemName() + " for " + sellPrice + " shmeckles");
+		player.inventory.remove(player.inventory.get(itemSell));
+		return;
 	}
 
 	private static void interactWithShop(item[] shop, String userInput){
 
-		int selectionValue = selectionMenu.selectScreenToInteger(shop, userInput)-1;
-		if (selectionValue == -1 || shop[selectionValue-1] == null) return;
-		item purchasedItem = shop[selectionValue - 1];
+		int selectionValue = selectionMenu.selectScreenToInteger(shop, userInput);
+		if(selectionValue == -1 || shop[selectionValue] == null) return;
+		item purchasedItem = shop[selectionValue];
 		boolean buyConfirm = buyConfirmationMenu(purchasedItem);
 
-		if (buyConfirm == false){
+		if(buyConfirm == false){
 			gui.printOnGameSide("You decided not to buy " + purchasedItem.toString() + ".");
 			return;
 		}
 		if(player.gold >= purchasedItem.getPrice()){
 			shopitems.buyItem(selectionValue);
 			gui.newlOnGameSide();
-			
 		}
 		else{
 			gui.printOnGameSide("You dont have enough money to buy that!");
 			gui.printOnGameSide("You only have " + player.gold + " shmeckles.");
 		}
 	}
-
-
 }

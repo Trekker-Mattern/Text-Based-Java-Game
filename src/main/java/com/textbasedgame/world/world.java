@@ -102,6 +102,9 @@ public abstract class world {
 
 
 
+	/**
+	 * Opens a prompt on the GUI to query the users items
+	 */
     public static boolean itemMenu(){
         gui.pushOldText();
         player.printPlayerItems();
@@ -112,21 +115,22 @@ public abstract class world {
         String userInput = gui.getInput();
         gui.pushOldText();
 
-		
-		int selectionValue = selectionMenu.selectScreenToInteger(player.inventory, userInput)-1;
-		if(selectionValue == -2){gui.printOnGameSide("You dont have that many items you goof!");return false;}
-		if(selectionValue != -1){player.inventory.get(selectionValue-1).Use();return true;}
+        int selectionValue;
 
-                
         if(userInput.toLowerCase().contains("info") || userInput.toLowerCase().contains("help")){
             player.printPlayerItems();
             gui.printOnGameSide("Which item would you like more information on?");
 			userInput = gui.getInput();
-			selectionValue = selectionMenu.selectScreenToInteger(player.inventory, userInput)-1; 
+			selectionValue = selectionMenu.selectScreenToInteger(player.inventory, userInput); 
 			itemInfoPrinter.printItemInfo(player.inventory.get(selectionValue));
-		}
-		return false;
-        
+            return false;
+        }
+		
+		selectionValue = selectionMenu.selectScreenToInteger(player.inventory, userInput);
+		if(selectionValue == -1){gui.printOnGameSide("You dont have that many items you goof!");return false;}
+		if(selectionValue != -1){player.inventory.get(selectionValue).Use();return true;}
+
+		return false;   
     }
     
     public static void run(){

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.items.genericItems.keyItem;
 import com.textbasedgame.util.pair;
+import com.textbasedgame.util.selectionMenu;
 
 public class potionsBag extends keyItem{
     
@@ -17,9 +18,8 @@ public class potionsBag extends keyItem{
     }
 
     @Override
-    public void Use(){
-
-    }
+    public void Use(){}
+    
     @Override
     public void printInfo(){
         gui.printOnGameSide("Name: " + this.getItemName());
@@ -27,11 +27,11 @@ public class potionsBag extends keyItem{
 
     public void addHerbToBag(potionHerbs potHerb){
 		for (pair<potionHerbs, Integer> pair : bagContents) {
-				if (pair.first == potHerb) {
-					pair.second++;
-					return;
-				}
+			if (pair.first == potHerb) {
+				pair.second++;
+				return;
 			}
+		}
 
 		bagContents.add(new pair<potionHerbs, Integer>(potHerb, 1));
     }
@@ -41,15 +41,23 @@ public class potionsBag extends keyItem{
             gui.printOnGameSide("Contents of the Potions Bag:");
             listHerbsInBag();
             gui.printOnGameSide("Which ingredient would you like to pick?");
-            try{
-                int ingredientNum = Integer.parseInt(gui.getInput());
-				pair<potionHerbs, Integer> ret = bagContents.get(ingredientNum - 1); 
-				bagContents.remove(ingredientNum);
-                return ret.first; 
+            ArrayList<potionHerbs> possibleHerbsToSelect = new ArrayList<potionHerbs>();
+            for(pair<potionHerbs, Integer> p : bagContents){
+                possibleHerbsToSelect.add(p.first);
             }
-            catch(NumberFormatException | IndexOutOfBoundsException e){
-                gui.printOnGameSide("Select a valid Number!");
+            int selectedHerbIndex = selectionMenu.selectScreenToInteger(possibleHerbsToSelect, gui.getInput());
+ 
+            if (selectedHerbIndex == -1) {
+                gui.printOnGameSide("You did not select a valid herb.");
+                return null;
             }
+            bagContents.get(selectedHerbIndex).second--;
+            if(bagContents.get(selectedHerbIndex).second <= 0){
+                
+                pair<potionHerbs, Integer> retHerb = bagContents.remove(selectedHerbIndex);
+                return retHerb.first;
+            }
+            return bagContents.get(selectedHerbIndex).first;
 
         }
         else{

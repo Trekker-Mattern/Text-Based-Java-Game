@@ -15,7 +15,7 @@
 
 2. Create a monster based on attributes and get a level value based on the attributes
     - **Cons**:
-        - Way way fucking harder
+        - Way way harder
         - Makes less sense
     - **Pros**:
         - Already built that way a little bit

@@ -102,15 +102,13 @@ public class itemInfoPrinter {
 
     public static void infoMenu(){
         player.printPlayerItems();
-        gui.printOnGameSide("Which item would you like more information on?");
+
         try{
-
-            int itemNum = Integer.parseInt(gui.getInput()) - 1;
-
-            itemInfoPrinter.printItemInfo(player.inventory.get(itemNum));
+            int itemNumber = selectionMenu.selectScreenToInteger(player.inventory, gui.getInput("Which item would you like more information on?"));
+            itemInfoPrinter.printItemInfo(player.inventory.get(itemNumber));
         }
         catch(NumberFormatException| IndexOutOfBoundsException e){
-
+            gui.printOnGameSide("You did not select a valid item.");
         }
     }
 }

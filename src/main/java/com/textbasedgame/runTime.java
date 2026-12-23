@@ -62,7 +62,7 @@ public class runTime
         }
         monsterArrayList.createMonsterList();
         gui.setupGui();
-        TitleScreen.openTitleScreen();
+        (new TitleScreen()).openScreen();
         synchronized(TitleScreen.class){
             while(TitleScreen.gameOpened == false){
                 try{

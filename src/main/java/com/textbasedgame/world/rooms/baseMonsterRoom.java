@@ -8,6 +8,7 @@ import com.textbasedgame.world.world;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.util.itemInfoPrinter;
 import com.textbasedgame.util.response;
+import com.textbasedgame.util.selectionMenu;
 
 
 public class baseMonsterRoom extends Room{
@@ -43,11 +44,12 @@ public class baseMonsterRoom extends Room{
             gui.printOnGameSide("Fight, Use an item, Run, or Quit");
             String h = gui.getInput(); 
             gui.pushOldText();
-            if(response.quit(h)){gui.quit();}
 
+            if(response.quit(h)){gui.quit();}
             if(response.respondRun(h)){world.run(); break;}
             if(h.equals("info")){itemInfoPrinter.infoMenu(); break;}
 
+            //Fight the monster
             if(response.respondFight(h)){
                 player.fightMonster(m);
                 if(player.dead){
@@ -81,83 +83,49 @@ public class baseMonsterRoom extends Room{
     }
 
 
-        private static void itemMenu(monster m){
+    private static void itemMenu(monster m){
         player.printPlayerItems();
-        gui.printOnGameSide("Which item would you like to use?");
-        String newInput = gui.getInput();
-        try{
-            int number = Integer.parseInt(newInput);
-            try {
-                if(player.inventory.get(number-1) instanceof attackingConsumable){
-                    attackingConsumable atkCons = (attackingConsumable)player.inventory.get(number-1);
-                    gui.printOnGameSide(atkCons.getAttackString());
-                    gui.printOnGameSide("You deal " + Integer.toString(((attackingConsumable)player.inventory.get(number-1)).getDamageInt()) + " to " + m.getName());
-                    m.subtractHealth(((attackingConsumable)player.inventory.get(number-1)).getDamageInt());
+        String userInput = gui.getInput("Which item would you like to use?");
+        int itemIndex = selectionMenu.selectScreenToInteger(player.inventory, userInput);
+        if(itemIndex == -1){
+            if(userInput.toLowerCase().contains("info") ||userInput.toLowerCase().contains("help")){
+                itemInfoPrinter.infoMenu();
+                return;
+            }
+            gui.printOnGameSide("You did not select a valid item.");
+            return;
+        }
 
-                    if(m.getHealth() <= 0){
-                        gui.newlOnGameSide();
-                        gui.printOnGameSide("You defeated " + m.getName() + "!");
-                        int coinGain = (int)((player.luck * m.getLevel()) + 4);
-                        int xpGain = (int)((player.luck * m.getLevel())*4);
-                        gui.printOnGameSide("You obtained " + coinGain + " shmeckles and " + xpGain + " XP!");
-                        player.gold += coinGain;
-                        player.gainXP(xpGain);
-                        m.onMonsterDeath();
-                        
-                    }
-                    else{
-                        if(player.getAgility() < m.getSpeed()){
-                            m.printMonster();
-                            gui.printOnGameSide("While you use your item the monster attacks");
-                            player.damageTaken(m);
-                        }
-                    }
+        
+        if(player.inventory.get(itemIndex) instanceof attackingConsumable && m != null){
+            attackingConsumable atkCons = (attackingConsumable)player.inventory.get(itemIndex);
+            gui.printOnGameSide(atkCons.getAttackString());
+            gui.printOnGameSide("You deal " + Integer.toString(((attackingConsumable)player.inventory.get(itemIndex)).getDamageInt()) + " to " + m.getName());
+            m.subtractHealth(((attackingConsumable)player.inventory.get(itemIndex)).getDamageInt());
+
+            if(m.getHealth() <= 0){
+                gui.newlOnGameSide();
+                gui.printOnGameSide("You defeated " + m.getName() + "!");
+                int coinGain = (int)((player.luck * m.getLevel()) + 4);
+                int xpGain = (int)((player.luck * m.getLevel())*4);
+                gui.printOnGameSide("You obtained " + coinGain + " shmeckles and " + xpGain + " XP!");
+                player.gold += coinGain;
+                player.gainXP(xpGain);
+                m.onMonsterDeath();
+                
+            }
+            else{
+                if(player.getAgility() < m.getSpeed()){
+                    m.printMonster();
+                    gui.printOnGameSide("While you use your item the monster attacks");
+                    player.damageTaken(m);
                 }
-                player.inventory.get(number-1).Use();
-            } 
-            catch (IndexOutOfBoundsException e) {
-                gui.printOnGameSide("You dont have that many items you goof!");
             }
         }
-        catch(NumberFormatException ex){
-            //do nothing
+        else{
+            gui.printOnGameSide("You cannot use that item in combat!");
         }
-        if(response.respondYes(newInput)){
-            gui.printOnGameSide("What is the number of the item you would like to use");
-            int temp = Integer.parseInt(gui.getInput());
-            try {
-                if(player.inventory.get(temp-1) instanceof attackingConsumable){
-                    attackingConsumable atkCons = (attackingConsumable)player.inventory.get(temp-1);
-                    gui.printOnGameSide(atkCons.getAttackString());
-                    gui.printOnGameSide("You deal " + Integer.toString(((attackingConsumable)player.inventory.get(temp-1)).getDamageInt()) + " to " + m.getName());
-                    m.subtractHealth(((attackingConsumable)player.inventory.get(temp-1)).getDamageInt());
-
-
-                    if(m.getHealth() <= 0){
-                        gui.newlOnGameSide();
-                        gui.printOnGameSide("You defeated " + m.getName() + "!");
-                        int coinGain = (int)((player.luck * m.getLevel()) + 4);
-                        int xpGain = (int)((player.luck * m.getLevel())*4);
-                        gui.printOnGameSide("You obtained " + coinGain + " shmeckles and " + xpGain + " XP!");
-                        player.gold += coinGain;
-                        player.gainXP(xpGain);
-                        m.onMonsterDeath();
-                        
-                    }
-                    else{
-                        m.printMonster();
-                        player.damageTaken(m);
-                    }
-                }
-                player.inventory.get(temp-1).Use();
-            } 
-            catch (IndexOutOfBoundsException e) {
-                gui.printOnGameSide("You dont have that many items you goof!");
-            }
-        }
-        else if(newInput.toLowerCase().contains("info") ||newInput.toLowerCase().contains("help")){
-            itemInfoPrinter.infoMenu();
-        }
+        player.inventory.get(itemIndex).Use(); 
     }
 
 }

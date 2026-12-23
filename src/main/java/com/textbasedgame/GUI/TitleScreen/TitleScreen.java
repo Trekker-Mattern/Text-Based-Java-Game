@@ -16,10 +16,10 @@ import com.textbasedgame.GUI.*;
 import com.textbasedgame.GUI.GUISegments.TitleScreenButtonBar;
 import com.textbasedgame.GUI.Styles.*;
 
-public class TitleScreen {
+public class TitleScreen extends Screen{
     public static boolean gameOpened = false;
     
-    public static void openTitleScreen(){
+    public void openScreen(){
         pictureLoader titleScreenPictureLoader = new pictureLoader();
 
         // Create main panel with BorderLayout
@@ -35,7 +35,7 @@ public class TitleScreen {
         mainPanel.add(bgLabel, BorderLayout.CENTER);
 
         // Button container (transparent)
-		TitleScreenButtonBar buttonBar = new TitleScreenButtonBar();
+		TitleScreenButtonBar buttonBar = new TitleScreenButtonBar(this);
 		mainPanel.add(buttonBar, BorderLayout.SOUTH);
 
         Image titleScreenImage = titleScreenPictureLoader.getImage(pictureLoader.imageIDs.TITLESCREEN).getImage();
