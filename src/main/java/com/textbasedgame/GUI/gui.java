@@ -192,6 +192,7 @@ public class gui {
             printOnGameSide("-Armor Set Buff-");
             printOnGameSide(aSB.first.toString() + " buff of " + aSB.second);
         }
+        gui.pauseForUserInput();
     }
     public static void showRawStats(){
         pushOldText();
@@ -199,6 +200,8 @@ public class gui {
         gui.printOnGameSide("Strength:" + Integer.toString(player.strength));
         gui.printOnGameSide("Agility:" + Integer.toString(player.agility));
         gui.printOnGameSide("Intelligence:" + Integer.toString(player.intelligence));
+        gui.printOnGameSide("Health:" + Integer.toString(player.health));
+        gui.pauseForUserInput();
     }
 
     public static void updateImage(){

@@ -25,8 +25,11 @@ The game accepts both menu input and a few direct commands in the GUI text field
 Important direct commands handled by the GUI layer include:
 
 - `-lb` or `list buffs`
-- `-srs` or `show real stats`
+- `-srs` or `show raw stats`
 - `-c` or `clear`
+- `-p` or `pause`
+
+`show raw stats` also displays the player's current health. `pause` waits for input and then discards it, allowing it to be used as a continue prompt or input flush.
 
 ## Where To Be Careful
 

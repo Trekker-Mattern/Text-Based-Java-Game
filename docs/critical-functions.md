@@ -70,8 +70,15 @@ This document summarizes the functions that control startup, persistence, progre
 | `player.damageDone()` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Calculates the player’s outgoing damage. | Uses weapon damage, stats, crit logic, and same-type weapon synergy. |
 | `player.damageTaken(monster)` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Calculates incoming monster damage after armor and dodge logic. | Calls death handling if damage would kill the player. |
 | `player.gainXP(int)` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Adds XP and triggers level-up checks. | Can level multiple times if enough XP is earned. |
-| `player.death()` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Handles death, prints final stats, saves, and resets the room queue. | `player.death(monster, int)` is the combat-specific version. |
+| `player.death()` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Handles death, prints final stats, and saves. | `player.death(monster, int)` includes the attacking monster and damage in the combat-specific version. |
 | `player.onRespawn()` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Restores the player after a full death reset. | Clears buffs, resets world position, and restores health. |
+| `player.getPointsToAllocate(String, int, int)` | `src/main/java/com/textbasedgame/playerFiles/player.java` | Parses and validates one manual starting-point allocation. | Invalid or excessive values contribute zero points and return the player to a valid allocation state. |
+
+### Combat And Respawn Details
+
+- `player.fightMonster(monster)` checks speed before choosing turn order. A complete player miss contributes no damage, while a graze deals partial damage.
+- `player.damageDone()` calculates weapon damage, weapon tags, stat scaling, same-type synergy, crits, and misses.
+- `player.onRespawn()` regenerates the room queue, clears buffs, restores full health, resets the area and stage, reduces gold by 75%, reduces Strength, Agility, and Intelligence by roughly 23%, resets XP, and lowers XP requirement toward the minimum of 2.
 
 ## Monsters
 
@@ -104,6 +111,8 @@ This document summarizes the functions that control startup, persistence, progre
 | `item.Use()` | `src/main/java/com/textbasedgame/items/item.java` | Base item interaction hook. | Subclasses override this for actual behavior. |
 | `item.printInfo()` | `src/main/java/com/textbasedgame/items/item.java` | Prints the item’s detailed information. | Required by the base item contract. |
 | `item.equals(item)` | `src/main/java/com/textbasedgame/items/item.java` | Compares item value and identity. | Used for save/load consistency and duplicate checks. |
+| `equipables.Quality` | `src/main/java/com/textbasedgame/items/equipables.java` | Defines equipment quality levels and multipliers. | Bad 0.65, Mediocre 0.75, Fine 1.0, Good 1.1, Excellent 1.25, Perfect 1.375. |
+| `equipables.setQuality(Quality)` | `src/main/java/com/textbasedgame/items/equipables.java` | Sets equipment quality through the enum. | Keeps the deprecated integer/string quality fields synchronized for compatibility. |
 | `consumables.Use()` | `src/main/java/com/textbasedgame/items/consumables.java` | Decrements stack count and removes the item when empty. | All stackable consumables inherit this behavior. |
 | `consumables.increaseStackValue(int)` | `src/main/java/com/textbasedgame/items/consumables.java` | Adds more copies to the current stack. | Used when duplicate consumables are picked up. |
 | `consumables.inventoryPrintingString()` | `src/main/java/com/textbasedgame/items/consumables.java` | Formats stackable items for inventory display. | Prefixes the stack count in the inventory menu. |
@@ -138,8 +147,10 @@ This document summarizes the functions that control startup, persistence, progre
 | `gui.setupGui()` | `src/main/java/com/textbasedgame/GUI/gui.java` | Builds the main Swing frame and installs the input controls. | Also sets the F11 fullscreen toggle. |
 | `gui.runGui()` | `src/main/java/com/textbasedgame/GUI/gui.java` | Builds the inventory, text, image, and input panels. | Called when the start button is pressed. |
 | `gui.setInput(String)` | `src/main/java/com/textbasedgame/GUI/gui.java` | Wakes the game thread with the latest input value. | This is the bridge from Swing events to game logic. |
+| `gui.pauseForUserInput()` | `src/main/java/com/textbasedgame/GUI/gui.java` | Prints a continue prompt and waits for one input value. | The input is discarded and is useful for continuing story text or flushing an extra prompt. |
+| `selectionMenu.selectScreenToInteger(...)` | `src/main/java/com/textbasedgame/util/selectionMenu.java` | Converts 1-based menu numbers or exact names into 0-based indexes. | Numeric 1 maps to index 0; null list entries do not shift later string matches. |
 | `TitleScreen.openTitleScreen()` | `src/main/java/com/textbasedgame/GUI/TitleScreen.java` | Displays the title screen and starts the main UI on demand. | The Start button also releases the startup wait. |
-| `enterButtonListener.actionPerformed(ActionEvent)` | `src/main/java/com/textbasedgame/GUI/enterButtonListener.java` | Captures text field input and routes built-in commands. | Handles quit, buff listing, raw-stat display, and clear-top-text before sending input to the backend. |
+| `enterButtonListener.actionPerformed(ActionEvent)` | `src/main/java/com/textbasedgame/GUI/enterButtonListener.java` | Captures text field input and routes built-in commands. | Handles quit, buff listing, raw-stat display, clear-top-text, and pause before sending normal input to the backend. |
 | `buttonStyler.styleEnterButton(JButton)` | `src/main/java/com/textbasedgame/GUI/Styles/buttonStyler.java` | Styles the main in-game input button. | Uses a custom rounded border and hover handling. |
 | `buttonStyler.styleTitleScreenButton(JButton, boolean)` | `src/main/java/com/textbasedgame/GUI/Styles/buttonStyler.java` | Styles the title screen buttons. | Same rounded-button approach, with larger typography. |
 

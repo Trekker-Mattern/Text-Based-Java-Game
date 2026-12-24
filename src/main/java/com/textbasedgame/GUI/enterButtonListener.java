@@ -26,9 +26,14 @@ public class enterButtonListener implements ActionListener {
             gui.clearTopTextBox();
             consoleCommand = true;
         }
+        else if(input.toLowerCase().equals("pause") || input.toLowerCase().equals("-p")){
+            gui.pauseForUserInput();
+            consoleCommand = true;
+        }
 
-        if(!consoleCommand){
+        if(consoleCommand){
             gui.inputPanel.textField.setText("");
+            return;
         }
         gui.setInput(input); // Send input to backend
     }

@@ -46,6 +46,7 @@ Loading rules:
 - `equipables` are restored with their equipped state preserved.
 - Non-equipment items are added directly to the main inventory.
 - `keyItems` are restored into the dedicated key-item collection.
+- Equipment quality is stored through the `equipables.Quality` enum. Legacy `quality` and `qualityString` fields may also appear in older serialized objects, but quality behavior uses the enum internally.
 
 Important details:
 
