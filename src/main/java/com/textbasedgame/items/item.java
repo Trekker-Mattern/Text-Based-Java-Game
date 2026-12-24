@@ -12,6 +12,9 @@ public abstract class item {
     public void setName(String name){
         this.name = name;
     }
+    /**
+     * @return String name of item - For use instead of toString() as toString() can be used to show information about the item in a more detailed manner
+     */
     public String getItemName(){
         return name;
     }

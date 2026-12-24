@@ -19,7 +19,7 @@ public class selectionMenu{
 		}
 		int count = 0;
 		for (Object object : list) {
-			if (object == null) continue;
+			if (object == null) {count++; continue;}
 			if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
 				return count;
 			}
@@ -41,7 +41,7 @@ public class selectionMenu{
 		}
 		int count = 0;
 		for (Object object : list) {
-			if(object == null) continue;
+			if(object == null) {count++; continue;}
 			if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
 				return count;
 			}

@@ -70,7 +70,7 @@ public class lizzyRoom extends Room {
 
 			player.addItemToPlayer(new genericPotion("Lizzy's Healing Potion", buffTypes.HEALTH_REGENERATION, 2, 5));
 			gui.newlOnGameSide();
-			gui.getInput("--Press Enter To Continue--");
+			gui.pauseForUserInput();
 		}
 		else{
 			potionHerbs herbToGive = potionHerbs.values()[TrekkerMath.randomInt(potionHerbs.values().length, 0)]; 
@@ -83,7 +83,7 @@ public class lizzyRoom extends Room {
 			gui.newlOnGameSide();
 		}
 
-		gui.getInput("--Press Enter To Continue--");
+		gui.pauseForUserInput();
     }
 	
 	private void checkoutPotions(){

@@ -74,7 +74,7 @@ public class portalRoom extends Room{
                 }
             }
         }
-        gui.getInput("-- Press Enter to continue --");
+        gui.pauseForUserInput();
     }
     @Override
     public imageIDs getRoomID() {

@@ -485,12 +485,17 @@ public abstract class player {
         gui.printOnGameSide("How many points would you like to allocate to " + attribute + "?");
         gui.printOnGameSide("You have " + (totalMaxStartingSkills-currentTotal) + " left to spend");
         int temp = response.parseInt(gui.getInput(), false, true);
+        if(temp == -1){
+            gui.printOnGameSide("That isnt a valid number... Back to elementary school with you!");
+            return 0;
+        }
         if(temp <= (totalMaxStartingSkills - currentTotal) && temp != -1){
             currentTotal += temp;
             gui.printOnGameSide("You allocate " + temp + " to " + attribute + "!");
         }
         else{
             gui.printOnGameSide("You silly goose you don't have " + temp + " points to spend you only have " + (totalMaxStartingSkills - currentTotal));
+            return 0;
         }
         return temp;
     }
@@ -518,10 +523,17 @@ public abstract class player {
         return "slap";
     }
 
+    /**
+     * Deal damage to monster and have player take damage from monster. Order based on speed. Also applies on hit effects.
+     * @param m The monster to fight
+     */
     public static void fightMonster(monster m){
         
         if(m.getSpeed() > agility){
             int damageDoneToMonster = damageDone();
+            if(damageDoneToMonster == 0){ damageDoneToMonster = 1; }
+            if(damageDoneToMonster == -1){ damageDoneToMonster = 0; } // Accounting for true miss
+
             onPlayerHit(m);
             health -= damageTaken(m);
             if(dead) return;
@@ -530,9 +542,12 @@ public abstract class player {
         }
         else{
             int damageDoneToMonster = damageDone();
+            if(damageDoneToMonster == 0){ damageDoneToMonster = 1; }
+            if(damageDoneToMonster == -1){ damageDoneToMonster = 0; } // Accounting for true miss
             damageDoneToMonster = m.subtractHealth(damageDoneToMonster);
             gui.printOnGameSide("You " + getPlayerAttackString()+ " " + m.getName() + " for "+ damageDoneToMonster);
             if(m.getHealth() > 0) {
+                onPlayerHit(m);
                 health -= damageTaken(m);
                 if(dead) return;
             }
@@ -595,6 +610,11 @@ public abstract class player {
     }
 
     ///// TODO: Change how crits work
+    /**
+     * Calculates the damage done by the player to the monster
+     * @return True Miss Returns -1
+     * @return int damage done by the player to the monster
+     */
     public static int damageDone(){
         double multiplier;
         boolean playerMiss = false;
@@ -625,6 +645,7 @@ public abstract class player {
             }
             else{
                 gui.printOnGameSide("You completely miss on your attack hitting nothing but air.");
+                return -1;
             }
         }
         else if(playerCrit == true){
@@ -791,7 +812,7 @@ public abstract class player {
             agility = (int)(agility / 1.3);
             intelligence = (int)(intelligence / 1.3);
             strength = (int)(strength / 1.3);
-            xpToLevelUp = xpToLevelUp / 3;
+            xpToLevelUp = Math.min(xpToLevelUp / 3, 2);
             xp = 0;
             
             gui.printOnGameSide("You awaken with a sudden rush back at the village, all your progress gone");

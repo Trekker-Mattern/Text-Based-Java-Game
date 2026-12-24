@@ -21,6 +21,7 @@ public class hydra extends boss {
         /// /////////////////
             if((player.RHand != null && player.RHand.tagsContains("Sharp")) ||  (player.LHand != null && player.LHand.tagsContains("Sharp"))){
                 gui.printOnGameSide("You chop off a head but it grows 2 more");
+                this.maxHealth *= 2;
                 mHealth *= 2;
                 mStrength *= 2;
             }

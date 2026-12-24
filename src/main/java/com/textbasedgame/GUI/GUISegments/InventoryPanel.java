@@ -51,7 +51,7 @@ public class InventoryPanel extends JPanel{
 
 
         JProgressBar playerHealthBar = new JProgressBar(0, player.getMaxHealth());
-        playerHealthBar.setValue(player.getHealth());
+        playerHealthBar.setValue(Math.clamp(player.getHealth(), 0, player.getMaxHealth()));
         playerHealthBar.setStringPainted(true);
         playerHealthBar.setString(player.getHealth() + " / " + player.getMaxHealth());
         playerHealthBar.setStringPainted(true);
@@ -69,7 +69,9 @@ public class InventoryPanel extends JPanel{
         playerHealthBar.setAlignmentX(Component.LEFT_ALIGNMENT);
         
         //set color of the health bar based on health percentage
-        playerHealthBar.setForeground(new Color((int)(255 - 255*((player.getHealth() * 1.0) / player.getMaxHealth())),(int)(255*(player.getHealth() * 1.0 / player.getMaxHealth())),0));
+        int red = Math.clamp((int)(255 - 255*((player.getHealth() * 1.0) / player.getMaxHealth())), 0, 255);
+        int green = Math.clamp((int)(255*(player.getHealth() * 1.0 / player.getMaxHealth())), 0, 255);
+        playerHealthBar.setForeground(new Color(red, green, 0));
         playerHealthBar.setBackground(null);
         playerHealthBar.setBorder(new BevelBorder(0, Color.black, Color.black));
 

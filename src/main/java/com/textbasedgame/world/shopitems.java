@@ -159,14 +159,14 @@ public abstract class shopitems {
     }
     public static void buyItem(int shopItemNum){
 
-        item toAdd = shopitems.getShopArray()[shopItemNum - 1];
+        item toAdd = shopitems.getShopArray()[shopItemNum];
     
         player.addItemToPlayer(toAdd);
         player.gold -= toAdd.getPrice();
 
-        gui.printOnGameSide("You successfully bought " + shopitems.getShopArray()[shopItemNum - 1].getItemName() + " for " + shopitems.getShopArray()[shopItemNum - 1].getPrice() + " shmeckles.");
+        gui.printOnGameSide("You successfully bought " + shopitems.getShopArray()[shopItemNum].getItemName() + " for " + shopitems.getShopArray()[shopItemNum].getPrice() + " shmeckles.");
 		
-		shopitems.getShopArray()[shopItemNum -1] = null;
+		shopitems.getShopArray()[shopItemNum] = null;
 		System.out.print("removed from shop");
     }
     public static void buyItem(item i){

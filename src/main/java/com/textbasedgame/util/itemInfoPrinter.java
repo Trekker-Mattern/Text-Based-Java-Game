@@ -10,6 +10,10 @@ import java.util.ArrayList;
 import java.util.Set;
 
 public class itemInfoPrinter {
+
+
+    //TODO: Add a way to split on \n in descriptions and print them on separate lines
+
     public static void printItemInfo(item i){
         gui.pushOldText();
         if(i instanceof consumables){

@@ -226,6 +226,10 @@ public class gui {
         currentImageID = imageID;
         updateImage();
     }
-
+    public static void pauseForUserInput(){
+		gui.getInput("--Press Enter To Continue--");
+        gui.newlOnGameSide();
+        gui.pushOldText();
+    }
 
 }

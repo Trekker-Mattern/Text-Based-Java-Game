@@ -26,7 +26,7 @@ public class shop {
         if(response.respondYes(userInput)){interactWithShop(shop, gui.getInput("Which item would you like to purchase?"));return;}
 		else if(response.respondSell(userInput)){sellMenu();return;}
 		interactWithShop(shop, userInput);	
-		gui.pushOldText(); 
+		gui.pauseForUserInput();
     }
 
 
@@ -79,7 +79,9 @@ public class shop {
 	private static void interactWithShop(item[] shop, String userInput){
 
 		int selectionValue = selectionMenu.selectScreenToInteger(shop, userInput);
-		if(selectionValue == -1 || shop[selectionValue] == null) return;
+		if(selectionValue == -1) return;
+		if(shop[selectionValue] == null){ gui.printOnGameSide("That item is sold out!"); return; }
+
 		item purchasedItem = shop[selectionValue];
 		boolean buyConfirm = buyConfirmationMenu(purchasedItem);
 
