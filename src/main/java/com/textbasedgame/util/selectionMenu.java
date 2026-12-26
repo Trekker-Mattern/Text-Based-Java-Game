@@ -7,8 +7,8 @@ public class selectionMenu{
 	/**
 	 * @param ArrayList<objects> list - list of items 
 	 * @param String response - user input
-	 * @return Integer greater than 0 iff value is found or word matches items .toString() | 
-	 * integer correlates to 1+index
+	 * @return Integer greater than or equal to 0 iff value is found or word matches items .toString() | 
+	 * integer correlates to index
 	 * @return -1 if nothing is found
 	 */
 	public static Integer selectScreenToInteger(ArrayList<?> list, String resp)  {

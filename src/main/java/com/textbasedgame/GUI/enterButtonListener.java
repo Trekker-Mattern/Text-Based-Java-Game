@@ -9,6 +9,7 @@ public class enterButtonListener implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         boolean consoleCommand = false;
         String input = gui.inputPanel.textField.getText();
+        gui.inputPanel.textField.setText("");
 
         if(response.quit(input)){
             gui.quit();
@@ -26,13 +27,12 @@ public class enterButtonListener implements ActionListener {
             gui.clearTopTextBox();
             consoleCommand = true;
         }
-        else if(input.toLowerCase().equals("pause") || input.toLowerCase().equals("-p")){
-            gui.pauseForUserInput();
-            consoleCommand = true;
-        }
+//        else if(input.toLowerCase().equals("pause") || input.toLowerCase().equals("-p")){
+//           gui.pauseForUserInput();
+//            consoleCommand = true;
+//        }
 
         if(consoleCommand){
-            gui.inputPanel.textField.setText("");
             return;
         }
         gui.setInput(input); // Send input to backend

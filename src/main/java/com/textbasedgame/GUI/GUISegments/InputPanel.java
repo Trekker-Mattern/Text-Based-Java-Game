@@ -2,11 +2,16 @@ package com.textbasedgame.GUI.GUISegments;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import com.textbasedgame.GUI.enterButtonListener;
+import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.Styles.buttonStyler;
+import com.textbasedgame.Moves.*;
 import javax.swing.JTextField;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.Dimension;
 import java.awt.Color;
+import java.util.ArrayList;
 
 
 public class InputPanel extends JPanel{
@@ -16,12 +21,12 @@ public class InputPanel extends JPanel{
 
 	public InputPanel(){
 
-        /////////////////////////////////////////////////////////////
-        ///        TEXT INPUT PANEL
-        ////////////////////////////////////////////////////////////
+		setRegularInputMode();
         
+	}
 
-        //Create the text input panel
+	public void setRegularInputMode(){
+		//Create the text input panel
         enterButton = new JButton("Enter");
         
         //Button Styling
@@ -40,9 +45,28 @@ public class InputPanel extends JPanel{
         this.add(textField);
         this.add(enterButton);
         this.setBackground(Color.gray);
-
 	}
 
+	public void setMovesetInputMode(ArrayList<Move> moveset){ 
+		removeAll();
+		for(Move move : moveset){
+
+			JButton bttn = new JButton();
+			bttn.setText(move.toString());
+			bttn.addActionListener(new ActionListener() {
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					gui.setInput(move);
+				}
+			});
+			buttonStyler.styleEnterButton(bttn);
+			this.add(bttn);
+		}
+		revalidate();
+		repaint();
+	}
+
+	
 	public JButton getInputButton(){return enterButton;}
 
 }

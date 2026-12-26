@@ -5,6 +5,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 
 import javax.swing.AbstractAction;
 import javax.swing.JComponent;
@@ -17,6 +18,7 @@ import javax.swing.ActionMap;
 import javax.swing.InputMap;
 
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
+import com.textbasedgame.Moves.Move;
 import com.textbasedgame.GUI.GUISegments.InputPanel;
 import com.textbasedgame.GUI.GUISegments.InventoryPanel;
 import com.textbasedgame.GUI.GUISegments.TextPanel;
@@ -36,7 +38,12 @@ public class gui {
 	public static TextPanel textPanel;
     private static JPanel leftPanelContainer;
     public static JPanel imagePanel;
+
+	//Input management
     public static String latestInput;
+	public static Move moveSelected;
+
+	//Image management
     private static imageIDs currentImageID;
 
     
@@ -144,6 +151,12 @@ public class gui {
             gui.class.notify();
         }
     }
+	public static void setInput(Move input){
+		moveSelected = input;
+        synchronized(gui.class){
+            gui.class.notify();
+        }
+	}
 
     
 	public static String getInput(){
@@ -162,11 +175,27 @@ public class gui {
         }
     }
 
+
     public static String getInput(String printString){
         gui.printOnGameSide(printString);
         return getInput();
     }
 
+	public static Move getInput(ArrayList<Move> moveset){
+		synchronized(gui.class){
+            while(moveSelected == null){
+                try{
+                    gui.class.wait();
+                }
+                catch(InterruptedException e){
+                    System.out.println(e);
+                }
+            }
+            Move input = moveSelected;
+            moveSelected = null;
+            return input;
+        }
+	}
 
 	public static void setMonsterRoomUI(String monsterName, int monsterCurrHealth, int monsterMaxHealth){textPanel.setMonsterRoomUI(monsterName, monsterCurrHealth, monsterMaxHealth);}
     public static void pushOldText(){textPanel.pushOldText();}

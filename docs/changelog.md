@@ -107,3 +107,9 @@
 Currently Set to A random level based on player level and World Level and then individual stats based on that.
 STR is too high they die in like 2 hits
 Boss armor is also too high
+
+
+## Console Command Fix Proposal
+
+Run a thread to check if a command is a console command and if it is, run the appropriate command. Sleep otherwise.
+

@@ -16,6 +16,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.RenderingHints;
+import java.awt.event.ActionListener;
 
 public class buttonStyler {
 
@@ -145,4 +146,9 @@ public class buttonStyler {
 			graphicsCopy.dispose();
 		}
 	}
+
+	public ActionListener onClick(Runnable func){
+		return e -> func.run();
+	}
+
 }	
