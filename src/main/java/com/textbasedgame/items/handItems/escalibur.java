@@ -2,13 +2,14 @@ package com.textbasedgame.items.handItems;
 
 import java.util.Set;
 
-
+import com.textbasedgame.Moves.*;
 import com.textbasedgame.items.genericItems.holdables;
 import com.textbasedgame.playerFiles.player.buffTypes;
 import com.textbasedgame.util.pair;
 
 import java.util.HashSet;
 import java.util.Arrays;
+import java.util.ArrayList;
 
 public class escalibur extends holdables {
 
@@ -16,6 +17,7 @@ public class escalibur extends holdables {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Sword", "Strength", "Sharp", "Slicing", "Holy", "Magical"));
 
     public escalibur(){
+        setMoveList(new ArrayList<>(Arrays.asList(new HolyBeam(), new Slash())));
         damage = (int)(createDamage()*1.25);
         setPrice(60);
         setName("Escalibur");

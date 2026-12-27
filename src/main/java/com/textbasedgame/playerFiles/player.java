@@ -812,7 +812,7 @@ public abstract class player {
             agility = (int)(agility / 1.3);
             intelligence = (int)(intelligence / 1.3);
             strength = (int)(strength / 1.3);
-            xpToLevelUp = Math.min(xpToLevelUp / 3, 2);
+            xpToLevelUp = Math.max(xpToLevelUp / 3, 2);
             xp = 0;
             
             gui.printOnGameSide("You awaken with a sudden rush back at the village, all your progress gone");

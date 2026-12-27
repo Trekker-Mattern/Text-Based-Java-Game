@@ -16,7 +16,7 @@ public class spartanHelmet extends headArmor {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Heavy Armor", "Helmet", "Head Armor", "Bronze", "Strength", "Metal"));
     private static final Set<Class<? extends equipables>> setItems = new HashSet<>(Arrays.asList(spartanBoots.class, spartanHelmet.class, spartanBreastplate.class, spartanSkirt.class));
     public spartanHelmet(){
-        armorAdd = (int)(quality * 1.8);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.8);
         setPrice(25);
         setName("Spartan Helmet");
         equipmentSetName = "Spartan Set";
@@ -25,7 +25,7 @@ public class spartanHelmet extends headArmor {
     }
     public spartanHelmet(Quality qual){
         setQuality(qual);
-        armorAdd = (int)(quality * 1.8);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.8);
         equipmentSetName = "Spartan Set";
         setPrice(25);
         setName("Spartan Helmet");

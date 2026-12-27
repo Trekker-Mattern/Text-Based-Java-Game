@@ -12,6 +12,7 @@ public class Move {
 	private MoveType move_type;
 	private StatusType status_type;
 	private int basePower;
+	private String description;
 
 	protected String name;
 
@@ -36,6 +37,8 @@ public class Move {
 	
 	public int getBasePower() { return basePower; }
 	public void setBasePower(int bp) { this.basePower = bp; }
+	public void setDescription(String desc) { this.description = desc; }
+	public String getDescription() { return description; }
 
 
 	public Move(MoveType mt, StatusType st) {

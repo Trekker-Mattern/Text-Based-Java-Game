@@ -3,9 +3,10 @@ package com.textbasedgame.items.handItems;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.ArrayList;
 
 import com.textbasedgame.GUI.gui;
-import com.textbasedgame.Moves.Move;
+import com.textbasedgame.Moves.*;
 import com.textbasedgame.items.genericItems.holdables;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.util.TrekkerMath;
@@ -18,6 +19,7 @@ public class pen extends holdables{
     // penDmg = 1
 
     public pen(){
+        setMoveList(new ArrayList<Move>(Arrays.asList(new PenMove(), new Slash())));
         damage = (int)(createDamage()*1.2);
         setPrice(40);
         setName("Pen");

@@ -43,7 +43,7 @@ public class itemInfoPrinter {
         String name = i.getItemName();
         int price = i.getPrice(); 
         int qualityInt = i.getQualityInt();
-        String qualityString = i.getQuality();
+        String qualityString = i.getQualityEnum().toString();
         String equipSlot = i.getEquipSlot();
         String setName = i.getEquipmentSetName();
         Set<Class<? extends equipables>> otherItemsInSet = i.getSetItems();

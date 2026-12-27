@@ -17,7 +17,7 @@ public class wizardHat extends headArmor {
     private static final Set<Class<? extends equipables>> setItems = new HashSet<>(Arrays.asList(wizardShoes.class, wizardHat.class, wizardCloak.class));
 
     public wizardHat(){
-        armorAdd = (int)(quality * 1.2);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.2);
         setPrice(25);
         setName("Wizard Hat");
         equipmentSetName = "Wizard Set";
@@ -26,7 +26,7 @@ public class wizardHat extends headArmor {
     }
     public wizardHat(Quality qual){
         setQuality(qual);
-        armorAdd = (int)(quality * 1.2);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.2);
         equipmentSetName = "Wizard Set";
         setPrice(25);
         setName("Wizard Hat");

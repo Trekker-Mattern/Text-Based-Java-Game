@@ -7,8 +7,10 @@ import com.textbasedgame.items.genericItems.holdables;
 import com.textbasedgame.GUI.gui;
 
 import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Arrays;
 
+import com.textbasedgame.Moves.*;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.playerFiles.player.buffTypes;
 import com.textbasedgame.util.pair;
@@ -18,6 +20,7 @@ public class spartanSpear extends holdables{
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Spartan Spear", "Strength", "Sharp", "Stabbing", "Impaling", "Long"));
 
     public spartanSpear(){
+        setMoveList(new ArrayList<Move>(Arrays.asList(new Stab(), new Slash(), new SpartanKick())));
         damage = (int)(createDamage()*1.6);
         setPrice(50);
         setName("Spartan Spear");

@@ -3,6 +3,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
+import com.textbasedgame.Moves.*;
 
 import com.textbasedgame.items.genericItems.holdables;
 
@@ -11,9 +12,8 @@ public class club extends holdables {
     private final int damage;
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Strength", "Blunt", "Club", "Wood"));
 
-	//TODO: Finish this
     public club(){
-		setMoveList(new ArrayList<Move>( ));
+		setMoveList(new ArrayList<>(Arrays.asList(new Bonk(), new Sideswipe())));
         damage = (int)createDamage();
         setPrice(30);
         setName("Club");
@@ -21,6 +21,7 @@ public class club extends holdables {
         
     }
     public club(Quality qual){
+		setMoveList(new ArrayList<>(Arrays.asList(new Bonk(), new Sideswipe())));
         setQuality(qual);
         damage = (int)createDamage();
         setPrice(30);

@@ -14,7 +14,7 @@ public class helmet extends headArmor{
     
     public helmet(){
 
-        armorAdd = (int)(quality * 1.3);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.3);
         setPrice(20);
         setName("Helmet");
         setDescription("A metal face and head covering. Provides quality protection but you dont feel any special power or energy when you place the helmet on your head. Good enough you say.");
@@ -22,7 +22,7 @@ public class helmet extends headArmor{
     }
     public helmet(Quality qual){
         setQuality(qual);
-        armorAdd = (int)(quality * 1.3);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.3);
         setPrice(20);
         setName("Helmet");
         setDescription("A metal face and head covering. Provides quality protection but you dont feel any special power or energy when you place the helmet on your head. Good enough you say.");

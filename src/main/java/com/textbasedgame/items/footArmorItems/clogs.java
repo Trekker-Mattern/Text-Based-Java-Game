@@ -11,7 +11,7 @@ public class clogs extends boots {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Clogs", "Wood", "Shoes", "Boots", "Heavy", "Heavy Armor"));
     public clogs(){
 
-        armorAdd = (int)(quality * 1.25);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.25);
         setPrice(5);
         setName("Clogs");
         setDescription("Some truly uncomfortable wooden shoes. It seems to be better than nothing but only slightly. You can see how these would aid you in any special way.");
@@ -19,7 +19,7 @@ public class clogs extends boots {
     }
     public clogs(Quality qual){
         setQuality(qual);
-        armorAdd = (int)(this.quality * 1.25);
+        armorAdd = (int)(getQualityEnum().getMultiplier() * 1.25);
         setPrice(5);
         setName("Clogs");
         setDescription("Some truly uncomfortable wooden shoes. It seems to be better than nothing but only slightly. You can see how these would aid you in any special way.");

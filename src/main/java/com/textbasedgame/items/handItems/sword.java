@@ -5,7 +5,9 @@ import java.util.Set;
 
 import com.textbasedgame.items.genericItems.holdables;
 
+import com.textbasedgame.Moves.*;
 import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public class sword extends holdables {
@@ -14,6 +16,7 @@ public class sword extends holdables {
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Sword", "Strength", "Sharp", "Slicing"));
 
     public sword(){
+        setMoveList(new ArrayList<>(Arrays.asList(new Slash(), new Stab(), new HiltHit())));
         damage = (int)(createDamage()*1.1);
         setPrice(30);
         setName("Sword");
@@ -21,6 +24,7 @@ public class sword extends holdables {
         
     }
     public sword(Quality qual){
+        setMoveList(new ArrayList<>(Arrays.asList(new Slash(), new Stab(), new HiltHit())));
         setQuality(qual);
         damage = (int)(createDamage()*1.1);
         setPrice(30);
