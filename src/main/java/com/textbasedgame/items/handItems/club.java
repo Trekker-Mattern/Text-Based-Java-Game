@@ -1,4 +1,5 @@
 package com.textbasedgame.items.handItems;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -10,7 +11,9 @@ public class club extends holdables {
     private final int damage;
     private static final Set<String> tags = new HashSet<>(Arrays.asList("Strength", "Blunt", "Club", "Wood"));
 
+	//TODO: Finish this
     public club(){
+		setMoveList(new ArrayList<Move>( ));
         damage = (int)createDamage();
         setPrice(30);
         setName("Club");

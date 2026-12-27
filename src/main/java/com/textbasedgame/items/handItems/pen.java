@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import com.textbasedgame.GUI.gui;
+import com.textbasedgame.Moves.Move;
 import com.textbasedgame.items.genericItems.holdables;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.util.TrekkerMath;
@@ -69,4 +70,16 @@ public class pen extends holdables{
     } 
     @Override
     public void printInfo() {}
+
+	/**
+	 * Pen Specific Move -- Draw - 0 DMG, Maybe gives intelligence buff for a turn or something
+	 */
+	public class PenMove extends Move {
+		public PenMove() {
+			super(MoveType.SELF, StatusType.INTELLIGENCE);
+			setBasePower(0);
+			setName("Draw");
+		}	
+		
+	}
 }
