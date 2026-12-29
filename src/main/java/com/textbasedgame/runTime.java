@@ -80,7 +80,7 @@ public class runTime
     }
 
     private static void initializePlayer(){
-         //Startup
+            //Startup
             gui.printOnGameSide("What is your name young one?");
             String Name = gui.getInput();
 

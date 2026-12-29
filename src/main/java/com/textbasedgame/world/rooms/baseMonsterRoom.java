@@ -4,6 +4,7 @@ import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
 import com.textbasedgame.items.genericItems.attackingConsumable;
 import com.textbasedgame.monsters.*;
+import com.textbasedgame.Moves.Move;
 import com.textbasedgame.world.world;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.util.itemInfoPrinter;
@@ -50,27 +51,7 @@ public class baseMonsterRoom extends Room{
 
             //Fight the monster
             if(response.respondFight(h)){
-                player.fightMonster(m);
-                if(player.dead){
-                    gui.printOnGameSide("You collapse to the floor and feel your spirit float away");
-                    gui.printOnGameSide("--Press enter or type yes to continue your journey--");
-                    if(response.respondNo(gui.getInput())){
-                        gui.quit();
-                    }
-                    player.onRespawn();
-                    return;
-                }
-                if(m.getHealth() <= 0){
-                    gui.newlOnGameSide();
-                    gui.printOnGameSide("You defeated " + m.getName() + "!");
-                    int coinGain = (int)((player.luck * m.getLevel() / 4) + 1);
-                    int xpGain = (int)((player.luck * m.getLevel())*2);
-                    gui.printOnGameSide("You obtained " + coinGain + " shmeckles and " + xpGain + " XP!");
-                    player.gold += coinGain;
-                    player.gainXP(xpGain);
-                    m.onMonsterDeath();
-                    
-                }
+                fightMonster(m);
             }
             //////////////////////////////////////////
             //Use an item during a fight
@@ -79,6 +60,67 @@ public class baseMonsterRoom extends Room{
                 itemMenu(m);
             }
         }
+    }
+
+    private static void fightMonster(monster m){
+
+        Move selectedMove = gui.getInput(player.getMoveset());
+
+        int dmgToMonster = player.damageDone(selectedMove);
+        int dmgToPlayer = player.damageTaken(m);
+
+        applyDamage(dmgToMonster, dmgToPlayer, m);
+
+        if(player.dead){
+            gui.printOnGameSide("You collapse to the floor and feel your spirit float away");
+            gui.printOnGameSide("--Press enter or type yes to continue your journey--");
+            if(response.respondNo(gui.getInput())){
+                gui.quit();
+            }
+            player.onRespawn();
+            return;
+        }
+        if(m.getHealth() <= 0){
+            gui.newlOnGameSide();
+            gui.printOnGameSide("You defeated " + m.getName() + "!");
+            int coinGain = (int)((player.luck * m.getLevel() / 4) + 1);
+            int xpGain = (int)((player.luck * m.getLevel())*2);
+            gui.printOnGameSide("You obtained " + coinGain + " shmeckles and " + xpGain + " XP!");
+            player.gold += coinGain;
+            player.gainXP(xpGain);
+            m.onMonsterDeath();
+            
+        }
+    }
+
+    private static void applyDamage(int dmgToMonster, int dmgToPlayer, monster m){
+        if(m.getSpeed() > player.agility){
+            if(dmgToMonster == 0){ dmgToMonster = 1; }
+            if(dmgToMonster == -1){ dmgToMonster = 0; } // Accounting for true miss
+
+            player.onPlayerHit(m);
+            player.health -= dmgToPlayer;
+            if(player.dead) return;
+            dmgToMonster = m.subtractHealth(dmgToMonster);
+            gui.printOnGameSide("You " + player.getPlayerAttackString()+ " " + m.getName() + " for "+ dmgToMonster);
+        }
+        else{
+            if(dmgToMonster == 0){ dmgToMonster = 1; }
+            if(dmgToMonster == -1){ dmgToMonster = 0; } // Accounting for true miss
+            dmgToMonster = m.subtractHealth(dmgToMonster);
+            gui.printOnGameSide("You " + player.getPlayerAttackString()+ " " + m.getName() + " for "+ dmgToMonster);
+            if(m.getHealth() > 0) {
+                player.onPlayerHit(m);
+                player.health -= dmgToPlayer;
+                if(player.dead) return;
+            }
+        }
+        if(m.getHealth() > 0){
+            gui.printOnGameSide(m.getName() + " has " + m.getHealth() + " health left");
+        }
+        gui.newlOnGameSide();
+        gui.updatePlayerSide();
+        
     }
 
 

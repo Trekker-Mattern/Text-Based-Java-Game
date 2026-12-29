@@ -13,6 +13,7 @@ import com.textbasedgame.items.genericItems.holdables.damageTypes;
 import com.textbasedgame.items.genericItems.keyItem;
 import com.textbasedgame.items.genericItems.legsArmor;
 import com.textbasedgame.items.item;
+import com.textbasedgame.Moves.*;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.pair;
@@ -523,43 +524,6 @@ public abstract class player {
         return "slap";
     }
 
-    /**
-     * Deal damage to monster and have player take damage from monster. Order based on speed. Also applies on hit effects.
-     * @param m The monster to fight
-     */
-    public static void fightMonster(monster m){
-        
-        if(m.getSpeed() > agility){
-            int damageDoneToMonster = damageDone();
-            if(damageDoneToMonster == 0){ damageDoneToMonster = 1; }
-            if(damageDoneToMonster == -1){ damageDoneToMonster = 0; } // Accounting for true miss
-
-            onPlayerHit(m);
-            health -= damageTaken(m);
-            if(dead) return;
-            damageDoneToMonster = m.subtractHealth(damageDoneToMonster);
-            gui.printOnGameSide("You " + getPlayerAttackString()+ " " + m.getName() + " for "+ damageDoneToMonster);
-        }
-        else{
-            int damageDoneToMonster = damageDone();
-            if(damageDoneToMonster == 0){ damageDoneToMonster = 1; }
-            if(damageDoneToMonster == -1){ damageDoneToMonster = 0; } // Accounting for true miss
-            damageDoneToMonster = m.subtractHealth(damageDoneToMonster);
-            gui.printOnGameSide("You " + getPlayerAttackString()+ " " + m.getName() + " for "+ damageDoneToMonster);
-            if(m.getHealth() > 0) {
-                onPlayerHit(m);
-                health -= damageTaken(m);
-                if(dead) return;
-            }
-        }
-        if(m.getHealth() > 0){
-            gui.printOnGameSide(m.getName() + " has " + m.getHealth() + " health left");
-        }
-        gui.newlOnGameSide();
-        gui.updatePlayerSide();
-        
-    }
-
     /////////////////////////////
     ///  Damage!
     /// ////////////////////////
@@ -615,7 +579,24 @@ public abstract class player {
      * @return True Miss Returns -1
      * @return int damage done by the player to the monster
      */
-    public static int damageDone(){
+    public static int damageDone(Move selectedMove){
+        
+        double multiplier = performAccuracyCheck();
+        if(multiplier == -1){ throw new IllegalStateException("Something went wrong"); }
+        
+
+        if(LHand !=null && LHand.getMoveList().contains(selectedMove)){
+            return (int)(getDMGCalcForWeapon(LHand) * multiplier);
+        }
+        else if(RHand != null && RHand.getMoveList().contains(selectedMove)){
+            return (int)(getDMGCalcForWeapon(RHand) * multiplier);
+        }
+        else{
+            return Math.max(1, (int)((getStrength() * multiplier)/2));
+        }
+    }
+
+    private static double performAccuracyCheck(){
         double multiplier;
         boolean playerMiss = false;
         boolean playerCrit = false;
@@ -652,67 +633,19 @@ public abstract class player {
             String strMultiplier = String.format("%.2f", multiplier); 
             gui.printOnGameSide("You hit the monster on the weak spot dealing " + strMultiplier + " times damage");
         }
-        
-
-        ///////////////////////
-        /// 
-        /// New System for this this currently kind of sucks
-        /// 
-        /// ////////////////
-
-        int LHandDMG;
-        int RHandDMG;
-
-        damageTypes LHandDMGType;
-        damageTypes RHandDMGType;
-
-        if(LHand == null){
-            LHandDMGType = damageTypes.STRENGTH;
-            LHandDMG = 0;
-        }
-        else{
-            LHandDMGType = LHand.getDMGType();
-            LHandDMG = getDMGCalcForWeapon(LHand);
-        }
-
-        if(RHand == null){
-            RHandDMGType = damageTypes.STRENGTH;
-            RHandDMG = 0;
-        }
-        else{
-            RHandDMG = getDMGCalcForWeapon(RHand);
-            RHandDMGType = RHand.getDMGType();
-        }
-
-        if(LHand == null && RHand == null){
-            return (int)(getStrength() * multiplier);
-        }
-
-
-        if(LHandDMGType == RHandDMGType){
-            int dmg = LHandDMG + RHandDMG;
-            dmg *= 1.15;
-            dmg *= multiplier;
-            return dmg;
-        }
-        int dmg = LHandDMG + RHandDMG;
-        dmg *= multiplier;
-        return dmg;
+        return multiplier;
     }
 
     private static int getDMGCalcForWeapon(holdables h){
-        
-        if(h.getDMGType() == damageTypes.INTELLIGENCE){
-            return h.getItemDamage() + getIntelligence();
-        }
-        else if(h.getDMGType() == damageTypes.STRENGTH){
-            return h.getItemDamage() + getStrength();
-        }
-        else if(h.getDMGType() == damageTypes.AGILITY){
-            return h.getItemDamage() + getAgility();
-        }
-        else{
-            return getStrength();
+        switch(h.getDMGType()){
+            case INTELLIGENCE:
+                return h.getItemDamage() + getIntelligence();
+            case STRENGTH:
+                return h.getItemDamage() + getStrength();
+            case AGILITY:
+                return h.getItemDamage() + getAgility();
+            default:
+                return getStrength();
         }
     }
 
@@ -720,6 +653,17 @@ public abstract class player {
         if(LHand != null){LHand.attackEffects(m);}
         if(RHand != null){RHand.attackEffects(m);}
         
+    }
+
+    public static ArrayList<Move> getMoveset(){
+        ArrayList<Move> moveset = new ArrayList<>();
+        if(LHand != null){
+            moveset.addAll(LHand.getMoveList());
+        }
+        if(RHand != null){
+            moveset.addAll(RHand.getMoveList());
+        }
+        return moveset;
     }
 
 
