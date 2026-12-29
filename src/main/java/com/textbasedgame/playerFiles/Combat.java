@@ -38,12 +38,12 @@ public class Combat {
             return 0;
         }
 
-        /// This is to account for monster misses
+        /// If a monster misses, reduces damage
         monsterDamage = (int)(m.getStrength() * monsterMultiplyer);
 
         /// After armor damage on player
         monsterDamage =(int)(monsterDamage / ((((double)player.getArmor() + 10) / 10)  * 1.25));
-
+        if(monsterDamage <= 0){monsterDamage = 0;}
         if(monsterDamage >= player.health){
             player.death(m, monsterDamage);
             player.dead = true;
@@ -55,17 +55,16 @@ public class Combat {
         return monsterDamage;
     }
 
-    ///// TODO: Change how crits work
     /**
      * Calculates the damage done by the player to the monster
+     * @param selectedMove The move selected by the player to attack the monster
      * @return True Miss Returns -1
      * @return int damage done by the player to the monster
      */
     public static int damageDone(Move selectedMove){
         
         double multiplier = performAccuracyCheck();
-        if(multiplier == -1){ throw new IllegalStateException("Something went wrong"); }
-        
+        if(multiplier == -1){return -1;} // Accounting for true miss
 
         if(player.LHand !=null && player.LHand.getMoveList().contains(selectedMove)){
             return (int)(getDMGCalcForWeapon(player.LHand) * multiplier);
@@ -78,6 +77,12 @@ public class Combat {
         }
     }
 
+    /**
+     * Performs an accuracy check to determine if the player's attack hits, misses, or crits.
+     * The accuracy check is based on the player's level, agility, and intelligence.
+     * @return -1 if the player misses, otherwise returns a multiplier for damage calculation.
+     * @return double multiplier for damage calculation
+     */
     private static double performAccuracyCheck(){
         double multiplier;
         boolean playerMiss = false;
@@ -118,6 +123,11 @@ public class Combat {
         return multiplier;
     }
 
+    /**
+     * Calculates the damage done by the player based on the weapon's damage type and the player's stats
+     * @param h The weapon being used
+     * @return int damage done by the weapon
+     */
     private static int getDMGCalcForWeapon(holdables h){
         switch(h.getDMGType()){
             case INTELLIGENCE:

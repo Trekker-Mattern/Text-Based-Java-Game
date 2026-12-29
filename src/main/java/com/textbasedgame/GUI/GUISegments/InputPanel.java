@@ -26,6 +26,7 @@ public class InputPanel extends JPanel{
 	}
 
 	public void setRegularInputMode(){
+		removeAll();
 		//Create the text input panel
         enterButton = new JButton("Enter");
         

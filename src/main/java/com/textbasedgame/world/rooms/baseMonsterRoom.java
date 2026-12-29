@@ -38,6 +38,11 @@ public class baseMonsterRoom extends Room{
         return roomID;
     }
 
+    /**
+     * Handles the monster menu in combat
+     * @param m - The monster that the player is fighting
+     * @return void
+     */
     public static void monsterMenu(monster m){
         while(m.getHealth() > 0){
             gui.newlOnGameSide();
@@ -64,12 +69,22 @@ public class baseMonsterRoom extends Room{
         }
     }
 
+    /**
+     * Performs the fight between the player and the monster.
+     * Damage is calculated based on the player's selected move, stats, and the monster's stats.
+     * The player attacks first if they are faster than the monster, otherwise the monster attacks first.
+     * If either dies, the other does not attack.
+     * @param m
+     */
     private static void fightMonster(monster m){
 
         Move selectedMove = gui.getInput(Combat.getMoveset());
 
         int dmgToMonster = Combat.damageDone(selectedMove);
         int dmgToPlayer = Combat.damageTaken(m);
+
+        if(dmgToMonster == -1){dmgToMonster = 0;}
+        if(dmgToPlayer == -1){dmgToPlayer = 0;}
 
         applyDamage(dmgToMonster, dmgToPlayer, m);
 
@@ -95,6 +110,15 @@ public class baseMonsterRoom extends Room{
         }
     }
 
+    /**
+     * Applies the damage to the monster and player based on their speed and agility. 
+     * If the monster is faster than the player, it attacks first. 
+     * If the player is faster than the monster, they attack first.
+     * If either dies the other does not attack.
+     * @param dmgToMonster
+     * @param dmgToPlayer
+     * @param m
+     */
     private static void applyDamage(int dmgToMonster, int dmgToPlayer, monster m){
         if(m.getSpeed() > player.agility){
             if(dmgToMonster == 0){ dmgToMonster = 1; }
@@ -126,6 +150,11 @@ public class baseMonsterRoom extends Room{
     }
 
 
+    /**
+     * Handles the item menu in combat
+     * @param m - The monster that the player is fighting, used if the player uses an attacking consumable item or checking speed
+     * @return void
+     */
     private static void itemMenu(monster m){
         player.printPlayerItems();
         String userInput = gui.getInput("Which item would you like to use?");
