@@ -2,14 +2,16 @@ package com.textbasedgame.world.rooms;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
-import com.textbasedgame.items.genericItems.attackingConsumable;
-import com.textbasedgame.monsters.*;
 import com.textbasedgame.Moves.Move;
-import com.textbasedgame.world.world;
+import com.textbasedgame.items.genericItems.attackingConsumable;
+import com.textbasedgame.monsters.monster;
+import com.textbasedgame.monsters.monsterCreator;
+import com.textbasedgame.playerFiles.Combat;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.util.itemInfoPrinter;
 import com.textbasedgame.util.response;
 import com.textbasedgame.util.selectionMenu;
+import com.textbasedgame.world.world;
 
 
 public class baseMonsterRoom extends Room{
@@ -64,10 +66,10 @@ public class baseMonsterRoom extends Room{
 
     private static void fightMonster(monster m){
 
-        Move selectedMove = gui.getInput(player.getMoveset());
+        Move selectedMove = gui.getInput(Combat.getMoveset());
 
-        int dmgToMonster = player.damageDone(selectedMove);
-        int dmgToPlayer = player.damageTaken(m);
+        int dmgToMonster = Combat.damageDone(selectedMove);
+        int dmgToPlayer = Combat.damageTaken(m);
 
         applyDamage(dmgToMonster, dmgToPlayer, m);
 
@@ -98,7 +100,7 @@ public class baseMonsterRoom extends Room{
             if(dmgToMonster == 0){ dmgToMonster = 1; }
             if(dmgToMonster == -1){ dmgToMonster = 0; } // Accounting for true miss
 
-            player.onPlayerHit(m);
+            Combat.onPlayerHit(m);
             player.health -= dmgToPlayer;
             if(player.dead) return;
             dmgToMonster = m.subtractHealth(dmgToMonster);
@@ -110,7 +112,7 @@ public class baseMonsterRoom extends Room{
             dmgToMonster = m.subtractHealth(dmgToMonster);
             gui.printOnGameSide("You " + player.getPlayerAttackString()+ " " + m.getName() + " for "+ dmgToMonster);
             if(m.getHealth() > 0) {
-                player.onPlayerHit(m);
+                Combat.onPlayerHit(m);
                 player.health -= dmgToPlayer;
                 if(player.dead) return;
             }
@@ -159,7 +161,7 @@ public class baseMonsterRoom extends Room{
                 if(player.getAgility() < m.getSpeed()){
                     m.printMonster();
                     gui.printOnGameSide("While you use your item the monster attacks");
-                    player.health -= player.damageTaken(m);
+                    player.health -= Combat.damageTaken(m);
                 }
             }
         }
