@@ -14,4 +14,10 @@ public class Guard extends Move{
 		tags = Set.of("Status", "Strong", "Strength", "Guard", "Defensive", "Armor");
 	}
 
+	@Override
+	public void useMove(){
+		
+	}
+
+
 }

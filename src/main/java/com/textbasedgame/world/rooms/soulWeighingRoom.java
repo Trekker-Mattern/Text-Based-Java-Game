@@ -3,7 +3,8 @@ package com.textbasedgame.world.rooms;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.util.response;
 
 public class soulWeighingRoom extends Room{
@@ -36,9 +37,9 @@ public class soulWeighingRoom extends Room{
                 gui.printOnGameSide("Your soul was dirty but only slightly");
                 gui.printOnGameSide("The golden scales decide to throw you a bone");
                 player.health += 3;
-                player.applyBuff(buffTypes.AGILITY, 1, 10);
-                player.applyBuff(buffTypes.STRENGTH, 1, 10);
-                player.applyBuff(buffTypes.INTELLIGENCE, 1, 10);
+                PlayerBuffs.applyBuff(buffTypes.AGILITY, 1, 10);
+                PlayerBuffs.applyBuff(buffTypes.STRENGTH, 1, 10);
+                PlayerBuffs.applyBuff(buffTypes.INTELLIGENCE, 1, 10);
             }
             else{
                 gui.printOnGameSide("The scales pause for a moment");

@@ -7,7 +7,7 @@ import java.util.Set;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 import com.textbasedgame.util.TrekkerMath;
 

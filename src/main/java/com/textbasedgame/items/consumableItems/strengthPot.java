@@ -3,7 +3,8 @@ import com.textbasedgame.GUI.gui;
 import com.textbasedgame.items.consumables;
 
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 
 public class strengthPot extends consumables {
     public strengthPot(){
@@ -14,7 +15,7 @@ public class strengthPot extends consumables {
 
     public void Use(){
         super.Use();
-        player.applyBuff(buffTypes.STRENGTH, 3, 4);
+        PlayerBuffs.applyBuff(buffTypes.STRENGTH, 3, 4);
     }
     @Override
     public void printInfo(){

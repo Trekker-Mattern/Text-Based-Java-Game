@@ -7,7 +7,7 @@ import com.textbasedgame.items.equipables;
 import com.textbasedgame.items.footArmorItems.spartanBoots;
 import com.textbasedgame.items.genericItems.chestArmor;
 import com.textbasedgame.items.headArmorItems.spartanHelmet;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 
 public class spartanBreastplate extends chestArmor {

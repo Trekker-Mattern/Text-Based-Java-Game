@@ -3,7 +3,8 @@ import com.textbasedgame.GUI.gui;
 import com.textbasedgame.items.consumables;
 import com.textbasedgame.items.keyItems.potionsBag.potionHerbs;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.triple;
 
@@ -57,7 +58,7 @@ public class genericPotion extends consumables {
     public void Use(){
         super.Use();
         for(triple<buffTypes, Integer, Integer> t : buffs){
-            player.applyBuff(t.first, t.second, t.third);
+            PlayerBuffs.applyBuff(t.first, t.second, t.third);
             gui.printOnGameSide("You get " + t.second + " " + t.first.toString() + " for " + t.third + " turns");
             gui.updatePlayerSide();
         }

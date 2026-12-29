@@ -24,6 +24,8 @@ import com.textbasedgame.GUI.GUISegments.InventoryPanel;
 import com.textbasedgame.GUI.GUISegments.TextPanel;
 import com.textbasedgame.GUI.Styles.*;
 import com.textbasedgame.playerFiles.player;
+import com.textbasedgame.playerFiles.PlayerBuffs;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 import com.textbasedgame.util.saveFiles;
 import com.textbasedgame.util.triple;
@@ -215,10 +217,10 @@ public class gui {
     public static void listBuffs(){
         pushOldText();
         gui.printOnGameSide("--- Showing Buffs ---");
-        for(triple<player.buffTypes, Integer, Integer> buff : player.buffs){
+        for(triple<PlayerBuffs.buffTypes, Integer, Integer> buff : PlayerBuffs.buffs){
             printOnGameSide(buff.first.toString() + " buff of strength " + buff.second + " for " + buff.third + " encounters");
         }
-        pair<player.buffTypes, Integer> aSB = player.getArmorSetBuff();
+        pair<PlayerBuffs.buffTypes, Integer> aSB = PlayerBuffs.getArmorSetBuff();
         if(aSB != null){
             printOnGameSide("-Armor Set Buff-");
             printOnGameSide(aSB.first.toString() + " buff of " + aSB.second);

@@ -2,7 +2,8 @@ package com.textbasedgame.world.rooms;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.response;
 
@@ -35,7 +36,7 @@ public class idolRoom extends Room {
             gui.printOnGameSide("Would you like to pray to the idol?");
             String userResp = gui.getInput();
             if(response.respondYes(userResp)){
-                player.applyBuff(buffType, 3, 5);
+                PlayerBuffs.applyBuff(buffType, 3, 5);
                 gui.printOnGameSide("You feel blessed! The animal has improved you!");
             }
     }

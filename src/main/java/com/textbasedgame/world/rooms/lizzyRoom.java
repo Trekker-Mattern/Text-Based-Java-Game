@@ -13,7 +13,7 @@ import com.textbasedgame.items.keyItems.potionsBag;
 import com.textbasedgame.items.keyItems.potionsBag.potionHerbs;
 import com.textbasedgame.items.genericItems.keyItem;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.world.world.CharacterNames;
 import com.textbasedgame.util.GameProgressWrapper;
 import com.textbasedgame.util.*;

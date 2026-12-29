@@ -27,7 +27,6 @@ import com.textbasedgame.world.roomFactory;
 // Singleton class: accessed statically throughout game
 public abstract class player {
 
-    public enum buffTypes {STRENGTH, AGILITY, INTELLIGENCE, ARMOR, HEALTH_REGENERATION};
 
     //Overall inventory
     public static ArrayList<item> inventory = new ArrayList<>();
@@ -63,8 +62,6 @@ public abstract class player {
     public static int health;
     private static int xpToLevelUp = 10;
     private static int xp = 0;
-    public static boolean isBuff = false;
-    public static ArrayList<triple<buffTypes, Integer, Integer>> buffs = new ArrayList<>();
     public static boolean dead = false;
 
     private static final int totalMaxStartingSkills = 5;
@@ -74,8 +71,8 @@ public abstract class player {
 
 
     public static void update(){
-        if(isBuff == true){
-            updateBuffs();
+        if(PlayerBuffs.isBuff == true){
+            PlayerBuffs.updateBuffs();
         }
     }
 
@@ -106,17 +103,18 @@ public abstract class player {
         gui.printOnGameSide("Intelligence: " + intelligence);
     }
     /**Using a buffstat enum return true if the stat is the highest stat of the three main stats**/
-    public static boolean isMajorityStat(buffTypes stat){
-        if(stat == buffTypes.STRENGTH){
-            return (strength >= agility && strength >= intelligence);
-        }
-        else if(stat == buffTypes.AGILITY){
-            return (agility >= strength && agility >= intelligence);
-        }
-        else if(stat == buffTypes.INTELLIGENCE){
-            return (intelligence >= strength && intelligence >= agility);
-        }
-        return false;
+    public static boolean isMajorityStat(PlayerBuffs.buffTypes stat){
+		switch (stat) {
+			case STRENGTH:
+				return (strength >= agility && strength >= intelligence);
+			case AGILITY:
+				return (agility >= strength && agility >= intelligence);
+			case INTELLIGENCE:
+				return (intelligence >= strength && intelligence >= agility);
+			default:
+				break;
+		}
+       return false;
     }
     
     //TODO: REFACTOR (use the enum as a variable for which thing to look for) 
@@ -124,23 +122,23 @@ public abstract class player {
     // Strength Getter
     public static int getStrength(){
         int val = strength;
-        for(triple<buffTypes, Integer, Integer> b : buffs){
-            if(b.first == buffTypes.STRENGTH){
+        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
+            if(b.first == PlayerBuffs.buffTypes.STRENGTH){
                 val += b.second;
             }
         }
 
         for(equipables e : equippedItems){
-            for(pair<buffTypes, Integer>buff : e.buffs){
-                if(buff.first == buffTypes.STRENGTH){
+            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
+                if(buff.first == PlayerBuffs.buffTypes.STRENGTH){
                     val+= buff.second;
                 }
             }
         }
         
         try{
-            pair<buffTypes, Integer> buffPair = getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == buffTypes.STRENGTH){
+            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.STRENGTH){
                 val += buffPair.second;
             }
             return val;
@@ -154,23 +152,23 @@ public abstract class player {
     //Agility Getter
     public static int getAgility(){
         int val = agility;
-        for(triple<buffTypes, Integer, Integer> b : buffs){
-            if(b.first == buffTypes.AGILITY){
+        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
+            if(b.first == PlayerBuffs.buffTypes.AGILITY){
                 val += b.second;
             }
         }
 
         for(equipables e : equippedItems){
 
-            for(pair<buffTypes, Integer>buff : e.buffs){
-                if(buff.first == buffTypes.AGILITY){
+            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
+                if(buff.first == PlayerBuffs.buffTypes.AGILITY){
                     val+= buff.second;
                 }
             }
         }
         try{
-            pair<buffTypes, Integer> buffPair = getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == buffTypes.AGILITY){
+            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.AGILITY){
                 val += buffPair.second;
             }
             return val;
@@ -184,23 +182,23 @@ public abstract class player {
     //Intelligence Getter
     public static int getIntelligence(){
         int val = intelligence;
-        for(triple<buffTypes, Integer, Integer> b : buffs){
-            if(b.first == buffTypes.INTELLIGENCE){
+        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
+            if(b.first == PlayerBuffs.buffTypes.INTELLIGENCE){
                 val += b.second;
             }
         }
 
         for(equipables e : equippedItems){
 
-            for(pair<buffTypes, Integer>buff : e.buffs){
-                if(buff.first == buffTypes.INTELLIGENCE){
+            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
+                if(buff.first == PlayerBuffs.buffTypes.INTELLIGENCE){
                     val+= buff.second;
                 }
             }
         }
         try{
-            pair<buffTypes, Integer> buffPair = getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == buffTypes.INTELLIGENCE){
+            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.INTELLIGENCE){
                 val += buffPair.second;
             }
             return val;
@@ -213,8 +211,8 @@ public abstract class player {
 
     public static int getArmor(){
         int val = armor;
-        for(triple<buffTypes, Integer, Integer> b : buffs){
-            if(b.first == buffTypes.ARMOR){
+        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
+            if(b.first == PlayerBuffs.buffTypes.ARMOR){
                 val += b.second;
             }
         }
@@ -226,16 +224,16 @@ public abstract class player {
         }
         for(equipables e : equippedItems){
 
-            for(pair<buffTypes, Integer>buff : e.buffs){
-                if(buff.first == buffTypes.ARMOR){
+            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
+                if(buff.first == PlayerBuffs.buffTypes.ARMOR){
                     val+= buff.second;
                 }
             }
         }
 
         try{
-            pair<buffTypes, Integer> buffPair = getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == buffTypes.ARMOR){
+            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.ARMOR){
                 val += buffPair.second;
             }
             return val;
@@ -374,67 +372,6 @@ public abstract class player {
             gui.printOnGameSide(" " + keyItemInventory.get(i).toString());
         }
     }
-
-
-    /////////////////////////////
-    /// Returns the pair with buffType and Integer if there is a buff; if not returns null;
-    /// /////////////////////////
-    public static pair<buffTypes, Integer> getArmorSetBuff(){
-
-        // For every item that is equipped, get the class names for the set, check all equipped items for the class (anyMatch) if all are there return the buff from the set
-        for(equipables e : equippedItems){
-            if(e instanceof holdables || e == null){
-                continue;
-            }
-
-            Set<Class<? extends equipables>> setItems = e.getSetItems();
-            if(setItems.isEmpty()){
-                continue;
-            }
-
-            if(setItems.stream().allMatch(reqItem -> equippedItems.stream().anyMatch(eq -> eq.getClass() == reqItem))){
-                return e.getSetBuff();
-            }
-        }
-        return null;
-    }
-
-
-    //////////////////////////
-    /// 
-    /// Buffs
-    /// 
-    //////////////////////////
-    
-    public static void updateBuffs(){
-
-        for(int i = 0; i < buffs.size(); i++){
-            
-            if(buffs.get(i).first == buffTypes.HEALTH_REGENERATION){
-                health += buffs.get(i).second;
-            }
-
-            buffs.get(i).third--;
-            if(buffs.get(i).third <= 0){
-                gui.printOnGameSide("Your " + buffs.get(i).first + " buff with strength " + buffs.get(i).second + " has run out");
-                buffs.remove(i);
-                i--;
-            }
-        }
-        if(buffs.isEmpty()){
-            isBuff = false;
-        }
-    }
-    public static void applyBuff(buffTypes bType, int bAmount, int bLength){
-
-        buffs.add(new triple<>(bType, bAmount, bLength));
-
-        if(isBuff == false){
-            isBuff = true;
-        }
-        gui.updatePlayerSide();
-    }
-
 
 	/**
 	 * Long function for allocating skill points
@@ -592,7 +529,7 @@ public abstract class player {
             world.stageNum = -1;
             world.updateArea();
             roomFactory.regenerateRoomQueue();
-            buffs.clear();
+            PlayerBuffs.buffs.clear();
             gold = (int)(gold * 0.25);
             setHealth(getMaxHealth());
 

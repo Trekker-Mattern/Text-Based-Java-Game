@@ -8,7 +8,7 @@ import com.textbasedgame.items.equipables;
 import com.textbasedgame.items.footArmorItems.wizardShoes;
 import com.textbasedgame.items.genericItems.chestArmor;
 import com.textbasedgame.items.headArmorItems.wizardHat;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 public class wizardCloak extends chestArmor {
 

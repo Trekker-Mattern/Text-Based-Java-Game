@@ -2,8 +2,9 @@ package com.textbasedgame.items.consumableItems;
 import com.textbasedgame.items.consumables;
 
 import com.textbasedgame.GUI.gui;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 
 public class agilityPot extends consumables{
     public agilityPot(){
@@ -14,7 +15,7 @@ public class agilityPot extends consumables{
 
     public void Use(){
         super.Use();
-        player.applyBuff(buffTypes.AGILITY, 4, 7);
+        PlayerBuffs.applyBuff(buffTypes.AGILITY, 4, 7);
     }
     @Override
     public void printInfo(){

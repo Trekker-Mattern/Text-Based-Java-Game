@@ -5,7 +5,7 @@ import com.textbasedgame.GUI.pictureLoader.imageIDs;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.response;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 
 
 public class gambleRoom extends Room{

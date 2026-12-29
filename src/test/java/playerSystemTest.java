@@ -19,6 +19,7 @@ import com.textbasedgame.items.handItems.club;
 import com.textbasedgame.items.handItems.dagger;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.util.saveFiles;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 
 import javax.swing.JPanel;
 
@@ -31,7 +32,7 @@ public class playerSystemTest {
         player.inventory.clear();
         player.equippedItems.clear();
         player.keyItemInventory.clear();
-        player.buffs.clear();
+        PlayerBuffs.buffs.clear();
         player.LHand = null;
         player.RHand = null;
         player.helm = null;
@@ -48,7 +49,7 @@ public class playerSystemTest {
         player.gold = 0;
         player.playerLevel = 1;
         player.dead = false;
-        player.isBuff = false;
+        PlayerBuffs.isBuff = false;
         player.setMaxHealth(0);
         player.setHealth(0);
         player.setXP(0);
@@ -71,9 +72,9 @@ public class playerSystemTest {
         System.out.println("Testing majority stat detection...");
         player.allocateSkillPoints(4, 2, 1);
 
-        assertTrue(player.isMajorityStat(player.buffTypes.STRENGTH));
-        assertFalse(player.isMajorityStat(player.buffTypes.AGILITY));
-        assertFalse(player.isMajorityStat(player.buffTypes.INTELLIGENCE));
+        assertTrue(player.isMajorityStat(PlayerBuffs.buffTypes.STRENGTH));
+        assertFalse(player.isMajorityStat(PlayerBuffs.buffTypes.AGILITY));
+        assertFalse(player.isMajorityStat(PlayerBuffs.buffTypes.INTELLIGENCE));
     }
 
     @Test
