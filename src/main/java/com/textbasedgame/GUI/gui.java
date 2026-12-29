@@ -182,6 +182,7 @@ public class gui {
     }
 
 	public static Move getInput(ArrayList<Move> moveset){
+        inputPanel.setMovesetInputMode(moveset);
 		synchronized(gui.class){
             while(moveSelected == null){
                 try{
@@ -193,6 +194,7 @@ public class gui {
             }
             Move input = moveSelected;
             moveSelected = null;
+            inputPanel.setRegularInputMode();
             return input;
         }
 	}

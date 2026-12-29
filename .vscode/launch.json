@@ -9,6 +9,13 @@
             "name": "runTime",
             "request": "launch",
             "mainClass": "com.textbasedgame.runTime",
+            "projectName": "com.textbasedgame-Text-Based-Java-Game"
+        },
+        {
+            "type": "java",
+            "name": "runTime",
+            "request": "launch",
+            "mainClass": "com.textbasedgame.runTime",
             "projectName": "Text-Based-Java-Game"
         },
         {
