@@ -15,6 +15,7 @@ import com.textbasedgame.items.genericItems.legsArmor;
 import com.textbasedgame.items.item;
 import com.textbasedgame.Moves.*;
 import com.textbasedgame.monsters.monster;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.pair;
 import com.textbasedgame.util.response;
@@ -122,11 +123,7 @@ public abstract class player {
     // Strength Getter
     public static int getStrength(){
         int val = strength;
-        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
-            if(b.first == PlayerBuffs.buffTypes.STRENGTH){
-                val += b.second;
-            }
-        }
+		val += PlayerBuffs.getValueFromBuffs(buffTypes.STRENGTH, PlayerBuffs.buffs);
 
         for(equipables e : equippedItems){
             for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
@@ -152,11 +149,7 @@ public abstract class player {
     //Agility Getter
     public static int getAgility(){
         int val = agility;
-        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
-            if(b.first == PlayerBuffs.buffTypes.AGILITY){
-                val += b.second;
-            }
-        }
+		val += PlayerBuffs.getValueFromBuffs(buffTypes.AGILITY, PlayerBuffs.buffs);
 
         for(equipables e : equippedItems){
 
@@ -182,11 +175,8 @@ public abstract class player {
     //Intelligence Getter
     public static int getIntelligence(){
         int val = intelligence;
-        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
-            if(b.first == PlayerBuffs.buffTypes.INTELLIGENCE){
-                val += b.second;
-            }
-        }
+		val += PlayerBuffs.getValueFromBuffs(buffTypes.INTELLIGENCE, PlayerBuffs.buffs);
+        
 
         for(equipables e : equippedItems){
 
@@ -211,11 +201,8 @@ public abstract class player {
 
     public static int getArmor(){
         int val = armor;
-        for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : PlayerBuffs.buffs){
-            if(b.first == PlayerBuffs.buffTypes.ARMOR){
-                val += b.second;
-            }
-        }
+		val += PlayerBuffs.getValueFromBuffs(buffTypes.ARMOR, PlayerBuffs.buffs);
+        
 
         for(equipables e : equippedItems){
             if(!(e instanceof holdables) && e != null){

@@ -87,5 +87,35 @@ public class PlayerBuffs {
 		combatBuffs.clear();
 	}
 
+	public void updateBuffs(ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs){
+		if (combatBuffs.isEmpty()) return;
 
+        for(int i = 0; i < combatBuffs.size(); i++){
+            
+            if(combatBuffs.get(i).first == buffTypes.HEALTH_REGENERATION){
+                player.health += combatBuffs.get(i).second;
+            }
+
+            combatBuffs.get(i).third--;
+            if(combatBuffs.get(i).third <= 0){
+                gui.printOnGameSide("Your " + combatBuffs.get(i).first + " buff with strength " + combatBuffs.get(i).second + " has run out");
+                combatBuffs.remove(i);
+                i--;
+            }
+        }
+        if(combatBuffs.isEmpty() && buffs.isEmpty()){
+            isBuff = false;
+        }
+
+	}
+
+	public static int getValueFromBuffs(buffTypes bufftype, ArrayList<triple<buffTypes, Integer, Integer>> buffList){
+		int val = 0;
+		for(triple<PlayerBuffs.buffTypes, Integer, Integer> b : buffList){
+            if(b.first == bufftype){
+                val += b.second;
+            }
+        }
+		return val;
+	}
 }
