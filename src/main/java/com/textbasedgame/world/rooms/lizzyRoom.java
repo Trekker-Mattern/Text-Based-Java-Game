@@ -47,16 +47,13 @@ public class lizzyRoom extends Room {
 			
         }
         else{
-
             dialogue("Welcome back! Would you like some of my excess plants?");
 
 			do {
 				lizzyMenu();
 				dialogue("Anything else you need?");
 			} while (response.respondYes(gui.getInput()));
-
 			dialogue("Come back again soon! I look forward to your return.");
-
         }
 	}
 
@@ -179,8 +176,6 @@ public class lizzyRoom extends Room {
 			TrekkerMath.randomInt(potHerbs.length, 0);
 			ret.add(new pair<potionHerbs, Integer>(potHerbs[i], TrekkerMath.randomInt(45, 3)));
 		}
-
 		return ret;
-
 	}
 }

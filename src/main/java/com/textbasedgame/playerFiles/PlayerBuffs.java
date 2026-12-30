@@ -17,6 +17,8 @@ public class PlayerBuffs {
     public enum buffTypes {STRENGTH, AGILITY, INTELLIGENCE, ARMOR, HEALTH_REGENERATION};
 	
     public static ArrayList<triple<buffTypes, Integer, Integer>> buffs = new ArrayList<>();
+    public static ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs = new ArrayList<>();
+
 
     /////////////////////////////
     /// Returns the pair with buffType and Integer if there is a buff; if not returns null;
@@ -70,6 +72,20 @@ public class PlayerBuffs {
         }
         gui.updatePlayerSide();
     }
+
+	public static void applyBuff(ArrayList<triple<buffTypes, Integer, Integer>> buffArray, buffTypes bType, int bAmount, int bLength){
+	
+        buffArray.add(new triple<>(bType, bAmount, bLength));
+
+        if(isBuff == false){
+            isBuff = true;
+        }
+        gui.updatePlayerSide();	
+	}
+	
+	public static void clearCombatBuffs(){
+		combatBuffs.clear();
+	}
 
 
 }

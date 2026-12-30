@@ -17,7 +17,9 @@ public class Move {
 	protected String name;
 
 	@ForOverride 
-	public void useMove() {}
+	public void useMove() {printUseMove();}
+	@ForOverride
+	public void printUseMove(){}
 
 	public MoveType getMoveType() {
 		return move_type;

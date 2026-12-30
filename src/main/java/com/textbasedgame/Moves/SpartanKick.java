@@ -9,7 +9,7 @@ public class SpartanKick extends Move {
 	public SpartanKick() {
 		super(MoveType.PHYSICAL, null);
 		setBasePower(20);
-		setName("Slash");
-		tags = Set.of("Physical", "Stabbing", "Weak", "Strength", "Feint", "Stun");
+		setName("Spartan Kick");
+		tags = Set.of("Physical", "Blunt", "Weak", "Strength", "Feint", "Stun", "Spartan");
 	}
 }

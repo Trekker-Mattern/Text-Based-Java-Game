@@ -65,11 +65,19 @@
 - Soul Weighing room - Gives you a bonus if all your stats are equal, gives smaller bonus if they are close to each other but not equal
 - Implimented potion creation with herbs
 - Implimented a room with npc "Lizzy" to give herbs on appearence.
-- MAKE PURCHASE MENU THAT DESCRIBES ITEMS BEFORE YOU BUY *IN PROGRESS*
+- MAKE PURCHASE MENU THAT DESCRIBES ITEMS BEFORE YOU BUY *IN PROGRESS* -- Done
+- RE-REFACTOR SHOP CLASS - Its kind of gross right now -- Better
+- Changed back to JAVA 24, will use launch4j to package app in the future.
+- Added moves
+- Gave weapons moves
+- Added tags to moves to indicate move types
+- Refactored player into PlayerBuffs and Combat to aid with future development
+- Created a combat specific buff array for moves to give buffs for only one combat
+
 
 ---
 
-> Trekker you are absolutely mental, stop spelling armor wrongggggg
+> Biggest TODO: Spell Armor correctly
 
 ---
 
@@ -87,27 +95,25 @@
 - write a toString for the items
 - possibly make it so items can be in multiple sets at once - display might get messed up when doing the item info menu.
 - add description to all items *IN PROGRESS*
-- RE-REFACTOR SHOP CLASS - Its kind of gross right now 
 - Make it so some monsters carry herbs + other ways to get herbs
 - Blacksmithing :
   - Improve weapons + Armor
   - Rename weapons
+  - Make display name vs Item name?
+- Write Monster Strengths + Weaknesses to use weapon movetype instead of weapon tags
+    - Maybe still use weapon tags if for special interactions
 
 ## TO FIX URGENTLY
 
 - Make bosses a little weaker or randomize them less
-- FIX CTHULU HES VERY BROKEN
-- - possible print statement bug?
-- - Honestly idk whats going on everything is awful
 
 ---
 
 ## Monster Balancing Calculation
 
-Currently Set to A random level based on player level and World Level and then individual stats based on that.
-STR is too high they die in like 2 hits
-Boss armor is also too high
-
+Monster level is based on stage level.
+Players level themselves up to progress.
+Players were too strong.
 
 ## Console Command Fix Proposal
 

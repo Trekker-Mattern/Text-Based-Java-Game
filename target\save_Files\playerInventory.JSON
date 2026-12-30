@@ -1,0 +1,48 @@
+{
+"inventory":[ 
+{
+  "damage": 1,
+  "movelist": [
+    {
+      "tags": [
+        "Stun",
+        "Hitting",
+        "Blunt",
+        "Strength",
+        "Physical",
+        "Club",
+        "Strong"
+      ],
+      "move_type": "PHYSICAL",
+      "basePower": 110,
+      "name": "Bonk"
+    },
+    {
+      "tags": [
+        "Sharp",
+        "Strong",
+        "Physical",
+        "Strength",
+        "Slashing",
+        "Bladed"
+      ],
+      "move_type": "PHYSICAL",
+      "basePower": 100,
+      "name": "Sideswipe"
+    }
+  ],
+  "DMGtype": "STRENGTH",
+  "equipped": true,
+  "qualityString": "Bad",
+  "quality": 1,
+  "buffs": [],
+  "qualityEnum": "BAD",
+  "itemPrice": 30,
+  "name": "Club",
+  "classofItem": "com.textbasedgame.items.handItems.club"
+}
+],
+"keyItems":[ 
+
+]
+}

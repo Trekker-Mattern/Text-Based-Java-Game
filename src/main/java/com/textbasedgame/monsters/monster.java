@@ -3,6 +3,10 @@ import java.util.Set;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.playerFiles.player;
+import java.util.ArrayList;
+import com.textbasedgame.util.triple;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
+
 
 public class monster {
 
@@ -18,6 +22,7 @@ public class monster {
     protected int mArmour;
     protected int mLevel;
     protected int maxHealth;
+	protected ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs = new ArrayList<>();
 
 
 

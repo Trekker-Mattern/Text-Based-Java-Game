@@ -24,6 +24,8 @@
 
 **MONSTER WEAKNESSES** - THIS WOULD BE SO COOL TO DO -- or at least to set up
 
+**Rewrite Monster Weaknesses** - 
+
 ----------------------------------------
 
 ## Just Changed
