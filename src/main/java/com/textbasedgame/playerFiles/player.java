@@ -520,14 +520,13 @@ public abstract class player {
             gui.printOnGameSide("Your options are, Strength, Agility, Intelligence, or Health");
             
             String temp = gui.getInput();
-            try {
-                int num = response.parseInt(temp, false, false);
-                if(num == 1){temp = "strength";}
-                else if(num == 2){temp = "agility";}
-                else if(num == 3){temp = "intelligence";}
-                else if(num == 4){temp = "health";}
-                else{temp = "health";}
-            } catch (NumberFormatException ex) {}
+            int num = response.parseInt(temp, false, false);
+            if(num == 1){temp = "strength";}
+            else if(num == 2){temp = "agility";}
+            else if(num == 3){temp = "intelligence";}
+            else if(num == 4){temp = "health";}
+
+            //if user input is not a number then check if it is a string that matches one of the stats
             if(temp.toLowerCase().contains("strength") || temp.toLowerCase().equals("s")){
                 temp = "Strength";
                 strength += 1;

@@ -46,6 +46,9 @@ public class InputPanel extends JPanel{
         this.add(textField);
         this.add(enterButton);
         this.setBackground(Color.gray);
+		if (gui.inputPanel != null && gui.inputPanel.getInputButton() != null) {
+			gui.frame.getRootPane().setDefaultButton(gui.inputPanel.getInputButton());
+		}
 	}
 
 	public void setMovesetInputMode(ArrayList<Move> moveset){ 
