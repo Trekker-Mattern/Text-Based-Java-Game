@@ -23,7 +23,7 @@ public class monster {
     protected int mArmour;
     protected int mLevel;
     protected int maxHealth;
-	protected ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs;
+	public ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs;
 
 
 

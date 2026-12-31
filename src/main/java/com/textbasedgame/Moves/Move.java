@@ -3,6 +3,7 @@ package com.textbasedgame.Moves;
 import java.util.Set;
 
 import com.google.errorprone.annotations.ForOverride;
+import com.textbasedgame.monsters.monster;
 
 public class Move {
 	public enum MoveType { PHYSICAL, RANGED, STATUS, MULTI_HIT, SELF, MAGIC }
@@ -17,7 +18,7 @@ public class Move {
 	protected String name;
 
 	@ForOverride 
-	public void useMove() {printUseMove();}
+	public void useMove(monster m) {printUseMove();}
 	@ForOverride
 	public void printUseMove(){}
 

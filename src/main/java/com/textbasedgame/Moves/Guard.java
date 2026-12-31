@@ -3,6 +3,7 @@ package com.textbasedgame.Moves;
 import java.util.Set;
 
 import com.textbasedgame.GUI.gui;
+import com.textbasedgame.monsters.monster;
 import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 /**
@@ -20,8 +21,9 @@ public class Guard extends Move{
 	}
 
 	@Override
-	public void useMove(){
-		PlayerBuffs.applyBuff(buffTypes.ARMOR, armorGuardAmount, 1);	
+	public void useMove(monster m){
+		super.useMove(m);
+		PlayerBuffs.applyBuff(PlayerBuffs.combatBuffs, buffTypes.ARMOR, armorGuardAmount, 1);
 	}
 	@Override 
 	public void printUseMove(){
