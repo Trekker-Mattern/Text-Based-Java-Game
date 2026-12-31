@@ -128,4 +128,13 @@ public abstract class equipables extends item {
     public ArrayList<pair<buffTypes, Integer>> getItemBuffs(){return buffs;}
     protected abstract Set<String> getTagsSet();
     public Set<Class<? extends equipables>> getSetItems(){return new HashSet<>();}
+
+    public int getBuffValue(buffTypes buffType){
+        for(pair<buffTypes, Integer> buff : buffs){
+            if(buff.first.equals(buffType)){
+                return buff.second;
+            }
+        }
+        return 0;
+    }
 }

@@ -126,24 +126,15 @@ public abstract class player {
 		val += PlayerBuffs.getValueFromBuffs(buffTypes.STRENGTH, PlayerBuffs.buffs);
 
         for(equipables e : equippedItems){
-            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
-                if(buff.first == PlayerBuffs.buffTypes.STRENGTH){
-                    val+= buff.second;
-                }
-            }
+           val += e.getBuffValue(buffTypes.STRENGTH);
         }
         
-        try{
-            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.STRENGTH){
-                val += buffPair.second;
-            }
-            return val;
+        // Check for armor set buff
+        pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+        if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.STRENGTH){
+            val += buffPair.second;
         }
-        catch(Exception e){
-            //If it fails to get the set buff then just return the armor value
-            return val;
-        }
+        return val;
     }
 
     //Agility Getter
@@ -152,24 +143,15 @@ public abstract class player {
 		val += PlayerBuffs.getValueFromBuffs(buffTypes.AGILITY, PlayerBuffs.buffs);
 
         for(equipables e : equippedItems){
+            val += e.getBuffValue(buffTypes.AGILITY);
+        }
 
-            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
-                if(buff.first == PlayerBuffs.buffTypes.AGILITY){
-                    val+= buff.second;
-                }
-            }
+        // Check for armor set buff
+        pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+        if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.AGILITY){
+            val += buffPair.second;
         }
-        try{
-            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.AGILITY){
-                val += buffPair.second;
-            }
-            return val;
-        }
-        catch(Exception e){
-            //If it fails to get the set buff then just return the armor value
-            return val;
-        }
+        return val;
     }
 
     //Intelligence Getter
@@ -177,58 +159,38 @@ public abstract class player {
         int val = intelligence;
 		val += PlayerBuffs.getValueFromBuffs(buffTypes.INTELLIGENCE, PlayerBuffs.buffs);
         
-
         for(equipables e : equippedItems){
-
-            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
-                if(buff.first == PlayerBuffs.buffTypes.INTELLIGENCE){
-                    val+= buff.second;
-                }
-            }
+            val += e.getBuffValue(buffTypes.INTELLIGENCE);
         }
-        try{
-            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.INTELLIGENCE){
-                val += buffPair.second;
-            }
-            return val;
+        // Check for armor set buff
+        pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+        if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.INTELLIGENCE){
+            val += buffPair.second;
         }
-        catch(Exception e){
-            //If it fails to get the set buff then just return the armor value
-            return val;
-        }
+        return val;
+    
     }
 
     public static int getArmor(){
         int val = armor;
 		val += PlayerBuffs.getValueFromBuffs(buffTypes.ARMOR, PlayerBuffs.buffs);
         
-
         for(equipables e : equippedItems){
             if(!(e instanceof holdables) && e != null){
                 val += e.getArmorVal();
             }
         }
         for(equipables e : equippedItems){
-
-            for(pair<PlayerBuffs.buffTypes, Integer>buff : e.buffs){
-                if(buff.first == PlayerBuffs.buffTypes.ARMOR){
-                    val+= buff.second;
-                }
-            }
+            val += e.getBuffValue(buffTypes.ARMOR);
         }
 
-        try{
-            pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
-            if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.ARMOR){
-                val += buffPair.second;
-            }
-            return val;
+        // Check for armor set buff
+        pair<PlayerBuffs.buffTypes, Integer> buffPair = PlayerBuffs.getArmorSetBuff();
+        if(buffPair != null && buffPair.first != null && buffPair.first == PlayerBuffs.buffTypes.ARMOR){
+            val += buffPair.second;
         }
-        catch(Exception e){
-            //If it fails to get the set buff then just return the armor value
-            return val;
-        }
+        return val;
+    
     }
 
 
