@@ -19,7 +19,7 @@ import com.textbasedgame.items.keyItems.potionsBag;
 import com.textbasedgame.items.keyItems.potionsBag.potionHerbs;
 import com.textbasedgame.playerFiles.GameProgress;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.GameProgressWrapper;
 import com.textbasedgame.util.triple;
 import com.textbasedgame.world.roomFactory;

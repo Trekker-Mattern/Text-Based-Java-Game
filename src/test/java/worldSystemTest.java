@@ -23,6 +23,7 @@ import com.textbasedgame.util.GameProgressWrapper;
 import com.textbasedgame.util.saveFiles;
 import com.textbasedgame.world.roomFactory;
 import com.textbasedgame.world.rooms.Room;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 
 import javax.swing.JPanel;
 
@@ -36,7 +37,7 @@ public class worldSystemTest {
         player.inventory.clear();
         player.equippedItems.clear();
         player.keyItemInventory.clear();
-        player.buffs.clear();
+        PlayerBuffs.buffs.clear();
         player.LHand = null;
         player.RHand = null;
         player.helm = null;
@@ -52,7 +53,7 @@ public class worldSystemTest {
         player.gold = 0;
         player.playerLevel = 1;
         player.dead = false;
-        player.isBuff = false;
+        PlayerBuffs.isBuff = false;
         player.setMaxHealth(20);
         player.setHealth(20);
         player.setXP(0);

@@ -5,7 +5,7 @@ import java.util.Arrays;
 
 
 import com.textbasedgame.items.genericItems.headArmor;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 
 

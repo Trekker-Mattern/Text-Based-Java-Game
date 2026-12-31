@@ -9,7 +9,7 @@ import com.textbasedgame.items.chestArmorItems.spartanBreastplate;
 import com.textbasedgame.items.footArmorItems.spartanBoots;
 import com.textbasedgame.items.genericItems.legsArmor;
 import com.textbasedgame.items.headArmorItems.spartanHelmet;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 
 public class spartanSkirt extends legsArmor {

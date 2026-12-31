@@ -4,7 +4,7 @@ import com.textbasedgame.GUI.gui;
 import com.textbasedgame.items.*;
 import com.textbasedgame.items.genericItems.holdables;
 import com.textbasedgame.playerFiles.*;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 
 import java.util.ArrayList;
 import java.util.Set;

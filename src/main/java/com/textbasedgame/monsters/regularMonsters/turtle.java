@@ -7,7 +7,7 @@ import com.textbasedgame.items.consumableItems.genericPotion;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.monsters.monsterCreator;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 
 public class turtle extends monster{
     public turtle(){

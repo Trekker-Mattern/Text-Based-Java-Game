@@ -7,6 +7,7 @@ import com.textbasedgame.items.genericItems.attackingConsumable;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.monsters.monsterCreator;
 import com.textbasedgame.playerFiles.Combat;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.util.itemInfoPrinter;
 import com.textbasedgame.util.response;
@@ -67,6 +68,7 @@ public class baseMonsterRoom extends Room{
                 itemMenu(m);
             }
         }
+		PlayerBuffs.clearCombatBuffs();
     }
 
     /**

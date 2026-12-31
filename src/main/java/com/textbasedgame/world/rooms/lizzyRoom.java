@@ -13,7 +13,7 @@ import com.textbasedgame.items.keyItems.potionsBag;
 import com.textbasedgame.items.keyItems.potionsBag.potionHerbs;
 import com.textbasedgame.items.genericItems.keyItem;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.world.world.CharacterNames;
 import com.textbasedgame.util.GameProgressWrapper;
 import com.textbasedgame.util.*;
@@ -47,16 +47,13 @@ public class lizzyRoom extends Room {
 			
         }
         else{
-
             dialogue("Welcome back! Would you like some of my excess plants?");
 
 			do {
 				lizzyMenu();
 				dialogue("Anything else you need?");
 			} while (response.respondYes(gui.getInput()));
-
 			dialogue("Come back again soon! I look forward to your return.");
-
         }
 	}
 
@@ -179,8 +176,6 @@ public class lizzyRoom extends Room {
 			TrekkerMath.randomInt(potHerbs.length, 0);
 			ret.add(new pair<potionHerbs, Integer>(potHerbs[i], TrekkerMath.randomInt(45, 3)));
 		}
-
 		return ret;
-
 	}
 }

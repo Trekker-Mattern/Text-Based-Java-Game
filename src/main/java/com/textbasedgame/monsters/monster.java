@@ -3,6 +3,11 @@ import java.util.Set;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.playerFiles.player;
+import java.util.ArrayList;
+import com.textbasedgame.util.triple;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs;
+
 
 public class monster {
 
@@ -18,6 +23,7 @@ public class monster {
     protected int mArmour;
     protected int mLevel;
     protected int maxHealth;
+	protected ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs;
 
 
 
@@ -28,7 +34,7 @@ public class monster {
     */
     
     public monster(){
-
+		combatBuffs = new ArrayList<>();
         mLevel = monsterCreator.createMonsterLevel();
         mArmour = 0;
     }
@@ -101,10 +107,10 @@ public class monster {
         mStrength = strength + player.playerLevel;
     }
     public int getStrength(){
-        return mStrength;
+        return mStrength + PlayerBuffs.getValueFromBuffs(buffTypes.STRENGTH, combatBuffs);
     }
     public int getSpeed(){
-        return mSpeed;
+        return mSpeed + PlayerBuffs.getValueFromBuffs(buffTypes.AGILITY, combatBuffs);
     }
     public void setSpeed(int speed){
         mSpeed = speed;
@@ -113,7 +119,7 @@ public class monster {
         return mLevel;
     }
     public int getArmour(){
-        return mArmour;
+        return mArmour + PlayerBuffs.getValueFromBuffs(buffTypes.ARMOR, combatBuffs);
     }
     public String attackString(){
         return "slashes you for";
@@ -134,5 +140,22 @@ public class monster {
             gui.printOnGameSide("Level"+ mLevel);
         }
     }
+	public void updateBuffs(ArrayList<triple<buffTypes, Integer, Integer>> combatBuffs){
+		if (combatBuffs.isEmpty()) return;
+
+        for(int i = 0; i < combatBuffs.size(); i++){
+            
+            if(combatBuffs.get(i).first == buffTypes.HEALTH_REGENERATION){
+                this.mHealth += combatBuffs.get(i).second;
+            }
+
+            combatBuffs.get(i).third--;
+            if(combatBuffs.get(i).third <= 0){
+                gui.printOnGameSide("Your " + combatBuffs.get(i).first + " buff with strength " + combatBuffs.get(i).second + " has run out");
+                combatBuffs.remove(i);
+                i--;
+            }
+        }
+	}
 
 }

@@ -9,7 +9,7 @@ public class Sideswipe extends Move {
 	public Sideswipe() {
 		super(MoveType.PHYSICAL, null);
 		setBasePower(100);
-		setName("Slash");
+		setName("Sideswipe");
 		tags = Set.of("Physical", "Sharp", "Slashing", "Bladed", "Strong", "Strength");
 	}
 }

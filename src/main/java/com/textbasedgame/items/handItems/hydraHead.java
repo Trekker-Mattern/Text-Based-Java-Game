@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import com.textbasedgame.Moves.*;
 import com.textbasedgame.items.genericItems.*;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 
 public class hydraHead extends holdables {

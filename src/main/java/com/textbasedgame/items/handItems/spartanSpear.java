@@ -12,8 +12,9 @@ import java.util.Arrays;
 
 import com.textbasedgame.Moves.*;
 import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.player.buffTypes;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
+import com.textbasedgame.playerFiles.PlayerBuffs;
 public class spartanSpear extends holdables{
 
     private int damage;
@@ -25,7 +26,7 @@ public class spartanSpear extends holdables{
         setPrice(50);
         setName("Spartan Spear");
         setDMGType(damageTypes.STRENGTH);
-        buffs.add(new pair<>(player.buffTypes.STRENGTH, 3));
+        buffs.add(new pair<>(buffTypes.STRENGTH, 3));
         buffs.add(new pair<>(buffTypes.AGILITY, 1));
     }
     public spartanSpear(Quality qual){
@@ -34,7 +35,7 @@ public class spartanSpear extends holdables{
         setPrice(50);
         setName("Spartan Spear");
         setDMGType(damageTypes.STRENGTH);
-        buffs.add(new pair<>(player.buffTypes.STRENGTH, 3));
+        buffs.add(new pair<>(buffTypes.STRENGTH, 3));
         buffs.add(new pair<>(buffTypes.AGILITY, 1));
     }
     @Override

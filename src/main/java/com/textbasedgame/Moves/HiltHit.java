@@ -8,7 +8,7 @@ public class HiltHit extends Move {
 	public HiltHit() {
 		super(MoveType.PHYSICAL, null);
 		setBasePower(20);
-		setName("Slash");
+		setName("Hilt Hit");
 		tags = Set.of("Physical", "Stabbing", "Weak", "Strength", "Feint", "Stun");
 	}
 }
