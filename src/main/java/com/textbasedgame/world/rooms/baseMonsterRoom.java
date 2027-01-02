@@ -2,7 +2,6 @@ package com.textbasedgame.world.rooms;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
-import com.textbasedgame.GUI.GUISegments.TextPanel;
 import com.textbasedgame.Moves.Move;
 import com.textbasedgame.items.genericItems.attackingConsumable;
 import com.textbasedgame.monsters.monster;

@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.Queue;
 

@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.Styles.textStyling.styles;
 import com.textbasedgame.items.*;
-import com.textbasedgame.items.genericItems.*;
 import com.textbasedgame.items.headArmorItems.*;
 import com.textbasedgame.items.chestArmorItems.*;
 import com.textbasedgame.items.consumableItems.*;

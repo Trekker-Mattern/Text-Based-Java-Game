@@ -1,7 +1,6 @@
 package com.textbasedgame.world.rooms;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
-import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.playerFiles.PlayerBuffs;
 import com.textbasedgame.util.TrekkerMath;

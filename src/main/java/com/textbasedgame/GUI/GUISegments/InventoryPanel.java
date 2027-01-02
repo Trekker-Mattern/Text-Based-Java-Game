@@ -1,21 +1,22 @@
 package com.textbasedgame.GUI.GUISegments;
 
-import javax.swing.JPanel;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import javax.swing.BoxLayout;
-import javax.swing.BorderFactory;
 import java.awt.Color;
-import javax.swing.JLabel;
-import javax.swing.JProgressBar;
-import javax.swing.plaf.basic.BasicProgressBarUI;
 import java.awt.Component;
-import javax.swing.border.BevelBorder;
-import com.textbasedgame.GUI.gui;
+import java.awt.Dimension;
 
-import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.items.equipables;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.border.BevelBorder;
+import javax.swing.plaf.basic.BasicProgressBarUI;
+
+import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.Styles.textStyling;
+import com.textbasedgame.items.equipables;
+import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.world.world;
 
 public class InventoryPanel extends JPanel{

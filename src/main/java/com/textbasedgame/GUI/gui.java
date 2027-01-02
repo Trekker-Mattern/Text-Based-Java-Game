@@ -25,7 +25,6 @@ import com.textbasedgame.GUI.GUISegments.TextPanel;
 import com.textbasedgame.GUI.Styles.*;
 import com.textbasedgame.playerFiles.player;
 import com.textbasedgame.playerFiles.PlayerBuffs;
-import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
 import com.textbasedgame.util.saveFiles;
 import com.textbasedgame.util.triple;

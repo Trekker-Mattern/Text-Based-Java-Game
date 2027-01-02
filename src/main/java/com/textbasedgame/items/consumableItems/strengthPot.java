@@ -1,10 +1,8 @@
 package com.textbasedgame.items.consumableItems;
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.items.consumables;
-
-import com.textbasedgame.playerFiles.player;
-import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.playerFiles.PlayerBuffs;
+import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 
 public class strengthPot extends consumables {
     public strengthPot(){

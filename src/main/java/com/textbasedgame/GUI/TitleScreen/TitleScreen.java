@@ -1,20 +1,17 @@
 package com.textbasedgame.GUI.TitleScreen;
 
 import java.awt.BorderLayout;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.Image;
 
 import javax.swing.ImageIcon;
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
-import java.awt.Image;
-import com.textbasedgame.GUI.*;
+import com.textbasedgame.GUI.Screen;
+import com.textbasedgame.GUI.gui;
+import com.textbasedgame.GUI.pictureLoader;
 import com.textbasedgame.GUI.GUISegments.TitleScreenButtonBar;
-import com.textbasedgame.GUI.Styles.*;
 
 public class TitleScreen extends Screen{
     public static boolean gameOpened = false;

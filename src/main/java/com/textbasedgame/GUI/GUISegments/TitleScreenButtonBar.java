@@ -1,18 +1,19 @@
 package com.textbasedgame.GUI.GUISegments;
 
-import javax.swing.JPanel;
-import javax.swing.JButton;
-import com.textbasedgame.GUI.Styles.buttonStyler;
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Stack;
 
-import com.textbasedgame.GUI.gui;
-import com.textbasedgame.GUI.HowToPlayScreen;
-import com.textbasedgame.GUI.TitleScreen.TitleScreen;
-import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
-import java.awt.event.ActionEvent;
+
+import com.textbasedgame.GUI.HowToPlayScreen;
 import com.textbasedgame.GUI.Screen;
+import com.textbasedgame.GUI.gui;
+import com.textbasedgame.GUI.Styles.buttonStyler;
+import com.textbasedgame.GUI.TitleScreen.TitleScreen;
 
 public class TitleScreenButtonBar extends JPanel{
 	private static Stack<Screen> stack = new Stack<>();
@@ -20,19 +21,13 @@ public class TitleScreenButtonBar extends JPanel{
 	private JButton backButton;
 	private JButton howToPlayButton;
 	private JButton quitButton;
-	private Screen currentScreen;
 		public TitleScreenButtonBar(Screen cScreen){
 		
-			
-
-
 			// Button container (transparent)
 			this.setLayout(new GridLayout(1, 3, 20, 20));
 			this.setBorder(new EmptyBorder(10, 20, 10, 20));
 			this.setOpaque(false);
-
 			
-
 			startButton = new JButton("Start");
 			backButton = new JButton("Back");
 			howToPlayButton = new JButton("How To Play");
@@ -47,8 +42,6 @@ public class TitleScreenButtonBar extends JPanel{
 			buttonStyler.styleTitleScreenButton(backButton, true);
 			buttonStyler.styleTitleScreenButton(howToPlayButton, true);
 			buttonStyler.styleTitleScreenButton(quitButton, true);
-
-
 
 			startButton.addActionListener(new ActionListener() {
 				@Override

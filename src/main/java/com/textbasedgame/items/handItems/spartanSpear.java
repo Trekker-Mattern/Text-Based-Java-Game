@@ -1,20 +1,18 @@
 package com.textbasedgame.items.handItems;
 
-import java.util.Set;
-
-
-import com.textbasedgame.items.genericItems.holdables;
-import com.textbasedgame.GUI.gui;
-
-import java.util.HashSet;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-import com.textbasedgame.Moves.*;
-import com.textbasedgame.playerFiles.player;
+import com.textbasedgame.GUI.gui;
+import com.textbasedgame.Moves.Move;
+import com.textbasedgame.Moves.Slash;
+import com.textbasedgame.Moves.SpartanKick;
+import com.textbasedgame.Moves.Stab;
+import com.textbasedgame.items.genericItems.holdables;
 import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.pair;
-import com.textbasedgame.playerFiles.PlayerBuffs;
 public class spartanSpear extends holdables{
 
     private int damage;

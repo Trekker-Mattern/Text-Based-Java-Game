@@ -5,22 +5,17 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
-import com.textbasedgame.GUI.TitleScreen.TitleScreen;
+
 import com.textbasedgame.GUI.GUISegments.TitleScreenButtonBar;
-import com.textbasedgame.GUI.Styles.*;
 
 public class HowToPlayScreen extends Screen{
     public void openScreen() {

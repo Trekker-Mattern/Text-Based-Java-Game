@@ -1,28 +1,24 @@
 package com.textbasedgame.playerFiles;
 import java.util.ArrayList;
-import java.util.Set;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.items.consumables;
 import com.textbasedgame.items.equipables;
+import com.textbasedgame.items.item;
 import com.textbasedgame.items.genericItems.boots;
 import com.textbasedgame.items.genericItems.chestArmor;
 import com.textbasedgame.items.genericItems.headArmor;
 import com.textbasedgame.items.genericItems.holdables;
-import com.textbasedgame.items.genericItems.holdables.damageTypes;
 import com.textbasedgame.items.genericItems.keyItem;
 import com.textbasedgame.items.genericItems.legsArmor;
-import com.textbasedgame.items.item;
-import com.textbasedgame.Moves.*;
 import com.textbasedgame.monsters.monster;
 import com.textbasedgame.playerFiles.PlayerBuffs.buffTypes;
 import com.textbasedgame.util.TrekkerMath;
 import com.textbasedgame.util.pair;
 import com.textbasedgame.util.response;
 import com.textbasedgame.util.saveFiles;
-import com.textbasedgame.util.triple;
-import com.textbasedgame.world.world;
 import com.textbasedgame.world.roomFactory;
+import com.textbasedgame.world.world;
 
 
 // Singleton class: accessed statically throughout game
