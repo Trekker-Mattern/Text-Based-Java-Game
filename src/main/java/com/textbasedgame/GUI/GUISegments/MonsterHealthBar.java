@@ -4,10 +4,10 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 
+import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
-import javax.swing.OverlayLayout;
 import javax.swing.border.BevelBorder;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 
@@ -18,12 +18,11 @@ public class MonsterHealthBar extends JPanel{
     JLabel monsterNameLabel;
 
 
-    public MonsterHealthBar(int monsterCurrHealth, int monsterMaxHealth, String monsterName, TextPanel recentTextPanel){
+    public MonsterHealthBar(int monsterCurrHealth, int monsterMaxHealth, String monsterName){
         if(monsterMaxHealth <= 0){
             monsterMaxHealth = 1;
         }
         this.monsterName = monsterName;
-        this.recentTextPanel = recentTextPanel;
         monsterHealthBar = new JProgressBar(0, monsterMaxHealth);
         monsterHealthBar.setValue(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth));
         monsterHealthBar.setStringPainted(true);
@@ -54,13 +53,10 @@ public class MonsterHealthBar extends JPanel{
             protected Color getSelectionForeground() { return Color.BLACK; }
         });
 
-        setLayout(new OverlayLayout(this));
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         setOpaque(false);
         add(new JLabel("---- " + monsterName + " ----"));
         add(monsterHealthBar);
-        recentTextPanel.revalidate();
-
-
     }
 
     public void updateMonsterHealthBar(int monsterCurrHealth, int monsterMaxHealth){

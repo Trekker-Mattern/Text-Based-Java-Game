@@ -46,15 +46,12 @@ public class baseMonsterRoom extends Room{
      * @return void
      */
     public static void monsterMenu(monster m){
+        m.printMonster();
         while(m.getHealth() > 0){
-            gui.pushOldText();
-            m.printMonster();
             gui.newlOnGameSide();
             gui.printOnGameSide("What would you like to do?");
             gui.printOnGameSide("Fight, Use an item, Run, or Quit");
             String h = gui.getInput(); 
-            gui.pushOldText();
-            m.printMonster();
             gui.newlOnGameSide();
 
             if(response.quit(h)){gui.quit();}
@@ -64,7 +61,13 @@ public class baseMonsterRoom extends Room{
             //Fight the monster
             if(response.respondFight(h)){
                 fightMonster(m);
-                if(m.getHealth() > 0){ TextPanel.updateMonsterHealthBar(m.getHealth(), m.getMaxHealth()); }
+                if(player.dead){
+                    gui.textPanel.removeAll();
+                    PlayerBuffs.clearCombatBuffs();
+                    player.onRespawn();
+                    return;
+                }
+                if(m.getHealth() > 0){ gui.updateMonsterRoomUI(m.getHealth(), m.getMaxHealth()); }
             }
             //////////////////////////////////////////
             //Use an item during a fight
@@ -104,7 +107,6 @@ public class baseMonsterRoom extends Room{
             if(response.respondNo(gui.getInput())){
                 gui.quit();
             }
-            player.onRespawn();
             return;
         }
         if(m.getHealth() <= 0){

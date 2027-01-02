@@ -203,6 +203,7 @@ public class gui {
 
 	public static void setMonsterRoomUI(String monsterName, int monsterCurrHealth, int monsterMaxHealth){textPanel.setMonsterRoomUI(monsterName, monsterCurrHealth, monsterMaxHealth);}
     public static void pushOldText(){textPanel.pushOldText();}
+    public static void updateMonsterRoomUI(int monsterCurrHealth, int monsterMaxHealth){textPanel.updateMonsterRoomUI(monsterCurrHealth, monsterMaxHealth);}
     public static void printOnGameSide(String s){textPanel.printOnGameSide(s);}
     public static void printOnGameSide(String s, textStyling.styles style){textPanel.printOnGameSide(s, style);}
     public static void printDialogue(String dialogue, world.CharacterNames character){textPanel.printDialogue(dialogue, character);}
