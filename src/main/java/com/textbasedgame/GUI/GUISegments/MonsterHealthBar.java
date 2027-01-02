@@ -14,7 +14,6 @@ import javax.swing.plaf.basic.BasicProgressBarUI;
 public class MonsterHealthBar extends JPanel{
     JProgressBar monsterHealthBar;
     String monsterName;
-    TextPanel recentTextPanel;
     JLabel monsterNameLabel;
 
 
@@ -25,7 +24,6 @@ public class MonsterHealthBar extends JPanel{
         this.monsterName = monsterName;
         monsterHealthBar = new JProgressBar(0, monsterMaxHealth);
         monsterHealthBar.setValue(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth));
-        monsterHealthBar.setStringPainted(true);
         monsterHealthBar.setString(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth) + " / " + monsterMaxHealth);
         monsterHealthBar.setStringPainted(true);
         
@@ -62,6 +60,9 @@ public class MonsterHealthBar extends JPanel{
     public void updateMonsterHealthBar(int monsterCurrHealth, int monsterMaxHealth){
         if(monsterHealthBar == null){
             return;
+        }
+        if(monsterMaxHealth <= 0){
+            monsterMaxHealth = 1;
         }
         monsterHealthBar.setMaximum(monsterMaxHealth);
         monsterHealthBar.setValue(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth));
