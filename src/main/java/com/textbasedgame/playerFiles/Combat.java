@@ -67,10 +67,10 @@ public class Combat {
         if(multiplier == -1){return -1;} // Accounting for true miss
 
         if(player.LHand !=null && player.LHand.getMoveList().contains(selectedMove)){
-            return (int)(getDMGCalcForWeapon(player.LHand) * multiplier);
+            return (int)(getDMGCalcForWeapon(player.LHand) * multiplier * selectedMove.getBasePower()/100);
         }
         else if(player.RHand != null && player.RHand.getMoveList().contains(selectedMove)){
-            return (int)(getDMGCalcForWeapon(player.RHand) * multiplier);
+            return (int)(getDMGCalcForWeapon(player.RHand) * multiplier * selectedMove.getBasePower()/100);
         }
         else{
             return Math.max(1, (int)((player.getStrength() * multiplier)/2));
