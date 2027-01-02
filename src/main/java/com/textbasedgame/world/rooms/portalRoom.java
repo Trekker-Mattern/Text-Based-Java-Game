@@ -25,7 +25,8 @@ public class portalRoom extends Room{
 
                 stageShift = TrekkerMath.randomInt(7, 0);
                 stageShift = stageShift - 3;
-                world.stageNum+=stageShift;
+                stageShift = Math.clamp(stageShift, -3, 3);
+                world.stageNum = Math.clamp(world.stageNum + stageShift, 0, Integer.MAX_VALUE);
                 if(stageShift > 0){
                     gui.printOnGameSide("The room seems unfamiliar but you get the sense that you've made progress.");
                 }
@@ -48,11 +49,13 @@ public class portalRoom extends Room{
                 int maxAreaDecrease;
                 if(world.AREANUM < 3) {maxAreaDecrease = world.AREANUM;}
                 else{maxAreaDecrease = 3;}
-                stageShift = TrekkerMath.randomInt(2*maxAreaDecrease + 1, 0);
+                stageShift = Math.clamp(TrekkerMath.randomInt(2*maxAreaDecrease + 1, 0) - maxAreaDecrease, -3, 3);
                 stageShift -= maxAreaDecrease;
 
                 world.AREANUM+=stageShift;
                 world.stageNum+= stageShift*5;
+                world.stageNum = Math.clamp(world.stageNum, 0, Integer.MAX_VALUE);
+                world.AREANUM = Math.clamp(world.AREANUM, 0, Integer.MAX_VALUE);
                 if(stageShift > 0){
                     gui.printOnGameSide("The scenery has changed considerably;");
                     gui.printOnGameSide("The light around you is significantly dimmer.");

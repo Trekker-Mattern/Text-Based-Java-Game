@@ -10,7 +10,7 @@ import com.textbasedgame.util.response;
 public class hydra extends boss {
     public hydra(){
         setName("Hydra");
-        setStrength(monsterCreator.strongMonsterStr(mLevel) + player.getIntelligence());
+        setStrength(monsterCreator.strongMonsterStr(mLevel) + player.getIntelligence()/2);
         setOriginalHealth(monsterCreator.strongMonsterHealth(mLevel) + player.playerLevel);
         setSpeed(monsterCreator.slowMonsterSpeed(mLevel));
     }

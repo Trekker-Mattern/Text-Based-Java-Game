@@ -7,7 +7,7 @@ import com.textbasedgame.util.TrekkerMath;
 public class thor extends boss {
     public thor(){
         setName("Thor - God of Thunder");
-        setStrength(monsterCreator.strongMonsterHealth(mLevel) + player.getStrength());
+        setStrength(monsterCreator.strongMonsterHealth(mLevel) + player.getStrength()/2);
         setOriginalHealth(monsterCreator.strongMonsterHealth(mLevel) + player.playerLevel);
         setSpeed(monsterCreator.medMonsterSpeed(mLevel));
         setArmour((int)(TrekkerMath.randomDouble(2, 1.5)));

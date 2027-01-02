@@ -11,7 +11,7 @@ public class mothMan extends boss {
 
     public mothMan(){
         setName("Mothmann God of Moths");
-        setStrength(monsterCreator.medMonsterStr(mLevel) + player.getAgility());
+        setStrength(monsterCreator.medMonsterStr(mLevel) + player.getAgility()/2);
         setOriginalHealth(monsterCreator.medMonsterHealth(mLevel) + player.playerLevel);
         setSpeed(monsterCreator.fastMonsterSpeed(mLevel) + player.getAgility());
         setArmour((int)(0));
