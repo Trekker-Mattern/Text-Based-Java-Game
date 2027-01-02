@@ -63,7 +63,7 @@ public class InputPanel extends JPanel{
 					gui.setInput(move);
 				}
 			});
-			buttonStyler.styleEnterButton(bttn);
+			buttonStyler.styleMoveButton(bttn, move.getMoveType());
 			this.add(bttn);
 		}
 		revalidate();

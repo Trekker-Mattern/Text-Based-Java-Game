@@ -1,7 +1,8 @@
 package com.textbasedgame.util;
 
 import java.util.ArrayList;
-import com.textbasedgame.util.response;
+
+import com.textbasedgame.items.equipables;
 
 public class selectionMenu{
 	/**
@@ -20,6 +21,11 @@ public class selectionMenu{
 		int count = 0;
 		for (Object object : list) {
 			if (object == null) {count++; continue;}
+			if (object instanceof equipables){
+				if(((equipables)object).getItemName().toLowerCase().equals(resp.strip().toLowerCase())){
+					return count;
+				}
+			}
 			if (object.toString().toLowerCase().equals(resp.strip().toLowerCase())) {
 				return count;
 			}

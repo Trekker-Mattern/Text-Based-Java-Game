@@ -2,6 +2,7 @@ package com.textbasedgame.world.rooms;
 
 import com.textbasedgame.GUI.gui;
 import com.textbasedgame.GUI.pictureLoader.imageIDs;
+import com.textbasedgame.GUI.GUISegments.TextPanel;
 import com.textbasedgame.Moves.Move;
 import com.textbasedgame.items.genericItems.attackingConsumable;
 import com.textbasedgame.monsters.monster;
@@ -46,12 +47,15 @@ public class baseMonsterRoom extends Room{
      */
     public static void monsterMenu(monster m){
         while(m.getHealth() > 0){
-            gui.newlOnGameSide();
+            gui.pushOldText();
             m.printMonster();
+            gui.newlOnGameSide();
             gui.printOnGameSide("What would you like to do?");
             gui.printOnGameSide("Fight, Use an item, Run, or Quit");
             String h = gui.getInput(); 
             gui.pushOldText();
+            m.printMonster();
+            gui.newlOnGameSide();
 
             if(response.quit(h)){gui.quit();}
             if(response.respondRun(h)){world.run(); break;}
@@ -60,6 +64,7 @@ public class baseMonsterRoom extends Room{
             //Fight the monster
             if(response.respondFight(h)){
                 fightMonster(m);
+                if(m.getHealth() > 0){ TextPanel.updateMonsterHealthBar(m.getHealth(), m.getMaxHealth()); }
             }
             //////////////////////////////////////////
             //Use an item during a fight
@@ -67,8 +72,11 @@ public class baseMonsterRoom extends Room{
             else if(response.Items(h)){
                 itemMenu(m);
             }
+            else{continue;}
+            
         }
 		PlayerBuffs.clearCombatBuffs();
+        gui.pushOldText();
     }
 
     /**

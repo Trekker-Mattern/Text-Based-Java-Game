@@ -15,6 +15,8 @@ import javax.swing.JLabel;
 import java.awt.Component;
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.HashSet;
+import java.util.Set;
 
 import com.textbasedgame.GUI.Styles.textStyling.styles;
 import com.textbasedgame.world.world;
@@ -28,6 +30,7 @@ public class TextPanel extends JPanel{
 	private JScrollPane secondScrollPane;
 
     private static Queue<JLabel> textQueue = new LinkedList<JLabel>();
+    private static JProgressBar mHealthBar;
 
 
 
@@ -66,10 +69,16 @@ public class TextPanel extends JPanel{
 
 
 	public void pushOldText(){
+        HashSet<JLabel> uniqueLabels = new HashSet<>(textQueue);
         for(JLabel text: textQueue){
             oldTextPanel.add(text);
         }
         textQueue.clear();
+        for(Component comp : recentTextPanel.getComponents()){
+            if(comp instanceof JLabel){
+                recentTextPanel.remove(comp);
+            }
+        }
         recentTextPanel.removeAll();
         SwingUtilities.invokeLater(() -> {
             oldTextPanel.scrollRectToVisible(oldTextPanel.getComponents()[oldTextPanel.getComponentCount()-1].getBounds());
@@ -161,11 +170,32 @@ public class TextPanel extends JPanel{
 
 
 
+        mHealthBar = monsterHealthBar;
+
         recentTextPanel.add(new JLabel("---- " + monsterName + " ----"));
         recentTextPanel.add(monsterHealthBar);
         recentTextPanel.revalidate();
 
     }
+
+    public static void updateMonsterHealthBar(int monsterCurrHealth, int monsterMaxHealth){
+        if(mHealthBar == null){
+            return;
+        }
+        mHealthBar.setMaximum(monsterMaxHealth);
+        mHealthBar.setValue(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth));
+        mHealthBar.setString(Math.clamp(monsterCurrHealth, 0, monsterMaxHealth) + " / " + monsterMaxHealth);
+        //set color of the health bar based on health percentage
+        // avoid devision by zero error
+        if(monsterMaxHealth <= 0){
+            monsterMaxHealth = 1;
+        }
+
+        int red = Math.clamp((int)(255 - 255*((monsterCurrHealth * 1.0) / monsterMaxHealth)), 0, 255);
+        int green = Math.clamp((int)(255*(monsterCurrHealth * 1.0 / monsterMaxHealth)), 0, 255);
+        mHealthBar.setForeground(new Color(red, green, 0));
+    }
+
     @Override
     public void removeAll(){
         oldTextPanel.removeAll();

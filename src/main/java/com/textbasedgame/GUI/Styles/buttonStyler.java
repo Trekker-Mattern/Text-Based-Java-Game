@@ -6,6 +6,7 @@ import javax.swing.event.MouseInputAdapter;
 import javax.swing.border.Border;
 import javax.swing.plaf.basic.BasicButtonUI;
 
+import com.textbasedgame.Moves.Move;
 
 import java.awt.BasicStroke;
 import java.awt.Insets;
@@ -55,6 +56,61 @@ public class buttonStyler {
 		});
 	}
 	
+	private static Color getMoveButtonColor(Move.MoveType moveType) {
+		switch (moveType) {
+			case PHYSICAL:
+				return new Color(0xe81c1c); // Red
+			case RANGED:
+				return new Color(0x2838c7); // Blue
+			case STATUS:
+				return new Color(0x4e8a53); // Green
+			case MULTI_HIT:
+				return new Color(0xba6330); // Orange
+			case SELF:
+				return new Color(0x7c31bd); // Purple
+			case MAGIC:
+				return new Color(0x035945); // Teal
+			default:
+				return new Color(50, 50, 50); // Default gray
+		}
+	}
+
+
+	public static void styleMoveButton(JButton inputButton, Move.MoveType moveType){
+		final int radius = 10;
+
+		Color clr = getMoveButtonColor(moveType);
+		Color baseBackground = clr;
+		Color hoverBackground = baseBackground.darker();
+		RoundedButtonUI ui = new RoundedButtonUI(radius);
+
+
+		inputButton.setContentAreaFilled(false);
+		inputButton.setOpaque(false);
+		inputButton.setFocusPainted(false);
+		inputButton.setBorder(new RoundedBorder(Color.BLACK, radius));
+		inputButton.setUI(ui);
+		inputButton.setBackground(baseBackground);
+		inputButton.setPreferredSize(new Dimension(100, 30));
+		
+		inputButton.setForeground(Color.WHITE);
+		inputButton.setFont(new Font("Times New Roman", Font.BOLD, 16));
+
+		// Add mouse listener to change background color on hover
+		inputButton.addMouseListener(new MouseInputAdapter() {
+			@Override
+			public void mouseEntered(java.awt.event.MouseEvent e) {
+				inputButton.setBackground(hoverBackground);
+				inputButton.repaint();
+			}
+
+			@Override
+			public void mouseExited(java.awt.event.MouseEvent e) {
+				inputButton.setBackground(baseBackground);
+				inputButton.repaint();
+			}
+		});
+	}
 
 	public static void styleTitleScreenButton(JButton inputButton, boolean resizeToDefault){
 
